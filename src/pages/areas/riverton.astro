@@ -9,7 +9,7 @@ const localServiceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "Roof Repair in Riverton, UT",
-  "description": "Emergency roof repair, storm damage restoration, hail damage repair, and roof inspections serving Riverton, Utah. Same-day response. Free estimates.",
+  "description": "Emergency roof repair, storm damage restoration, hail damage repair, and roof inspections serving Riverton, Utah. Free estimates.",
   "areaServed": {
     "@type": "City",
     "name": "Riverton",
@@ -21,7 +21,7 @@ const localServiceSchema = {
     "sameAs": "https://en.wikipedia.org/wiki/Riverton,_Utah"
   },
   "provider": {
-    "@type": "RoofingContractor",
+    "@type": "HomeAndConstructionBusiness",
     "name": "Sandy Roofing Pros",
     "url": "https://sandyroofingpros.com",
     "telephone": "+18015147004"
@@ -34,15 +34,15 @@ const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sandyroofingpros.com" },
-    { "@type": "ListItem", "position": 2, "name": "Service Area", "item": "https://sandyroofingpros.com/service-area" },
-    { "@type": "ListItem", "position": 3, "name": "Riverton, UT", "item": "https://sandyroofingpros.com/areas/riverton" }
+    { "@type": "ListItem", "position": 2, "name": "Service Area", "item": "https://sandyroofingpros.com/service-area/" },
+    { "@type": "ListItem", "position": 3, "name": "Riverton, UT", "item": "https://sandyroofingpros.com/areas/riverton/" }
   ]
 };
 ---
 
 <BaseLayout
-  title="Roof Repair in Riverton, UT | Sandy Roofing Pros — Emergency & Storm Damage"
-  description="Emergency roof repair and storm damage restoration in Riverton, Utah. Licensed local contractors serving all Riverton neighborhoods. Free estimates — ZIP 84065."
+  title="Roof Repair in Riverton, UT | Sandy Roofing Pros"
+  description="Emergency roof repair and storm damage restoration in Riverton, Utah. Independent local roofers serving all Riverton neighborhoods. Free estimates — ZIP 84065."
   canonicalUrl="/areas/riverton"
 >
 
@@ -58,8 +58,8 @@ const breadcrumbSchema = {
         Riverton is one of the fastest-growing cities in Salt Lake County — and its mix of
         established homes along the Jordan River corridor and newer construction near Bangerter
         Highway means a full range of roofing conditions. Storm damage, hail, aging shingles,
-        and new construction issues all show up regularly here. When you need a roofer the same day,
-        we have licensed contractors ready.
+        and new construction issues all show up regularly here. When you need a roofer fast, we'll connect you
+        with a local contractor.
       </p>
       <div class="hero__ctas">
         <a href={phoneHref} class="btn btn--primary btn--lg">📞 Call Now for a Free Estimate</a>
@@ -72,8 +72,8 @@ const breadcrumbSchema = {
   <div class="trust-bar">
     <div class="container">
       <ul class="trust-bar__list">
-        <li class="trust-bar__item"><span class="trust-bar__icon">⚡</span><span>Same-Day Response</span></li>
-        <li class="trust-bar__item"><span class="trust-bar__icon">✅</span><span>Licensed Utah Contractors</span></li>
+        <li class="trust-bar__item"><span class="trust-bar__icon">⚡</span><span>No Obligation</span></li>
+        <li class="trust-bar__item"><span class="trust-bar__icon">✅</span><span>Independent Local Roofers</span></li>
         <li class="trust-bar__item"><span class="trust-bar__icon">💲</span><span>Free Estimates</span></li>
         <li class="trust-bar__item"><span class="trust-bar__icon">🛡️</span><span>Insurance Claims Assisted</span></li>
         <li class="trust-bar__item"><span class="trust-bar__icon">📍</span><span>Riverton, UT 84065</span></li>
@@ -148,21 +148,21 @@ const breadcrumbSchema = {
           <div class="why-item__icon">🚨</div>
           <div class="why-item__text">
             <h3>Emergency Leak Repair</h3>
-            <p>Active leak anywhere in Riverton? Same-day response available. We get a licensed contractor to your door fast to contain the damage and identify the source.</p>
+            <p>Active leak anywhere in Riverton? Call and we'll connect you with a local roofer who can contain the damage and identify the source.</p>
           </div>
         </li>
         <li class="why-item">
           <div class="why-item__icon">🌩️</div>
           <div class="why-item__text">
             <h3>Storm &amp; Hail Damage</h3>
-            <p>Free post-storm inspection with complete documentation for your insurance claim. We know the hail patterns that affect Riverton and document damage correctly.</p>
+            <p>Free post-storm inspection with complete documentation for your insurance claim. Hail is common here, so get the roof checked after a big storm.</p>
           </div>
         </li>
         <li class="why-item">
           <div class="why-item__icon">🔧</div>
           <div class="why-item__text">
             <h3>Flashing and Leak Repairs</h3>
-            <p>Most leaks in Riverton homes originate at flashing failures — around chimneys, skylights, and roof valleys. Our contractors identify the actual entry point, not just the symptom.</p>
+            <p>Most leaks in Riverton homes originate at flashing failures — around chimneys, skylights, and roof valleys. Ask the roofer to find the actual entry point, not just the symptom.</p>
           </div>
         </li>
         <li class="why-item">
@@ -176,7 +176,7 @@ const breadcrumbSchema = {
           <div class="why-item__icon">📋</div>
           <div class="why-item__text">
             <h3>Insurance Claim Support</h3>
-            <p>We document storm damage for insurance purposes throughout Riverton. Adjusters, documentation, estimates — we handle it all so you get the full coverage you're owed.</p>
+            <p>A local roofer can document storm damage for your insurance claim. A local roofer can help with documentation and estimates for your claim.</p>
           </div>
         </li>
       </ul>
@@ -189,11 +189,11 @@ const breadcrumbSchema = {
       <div class="section-heading">
         <span class="section-heading__eyebrow">Free Estimate</span>
         <h2>Get a Riverton Roofer Out Fast — It's Free</h2>
-        <p>Fill out the form and a licensed contractor serving Riverton will follow up quickly.</p>
+        <p>Fill out the form and a local roofer serving Riverton will follow up.</p>
       </div>
       <LeadForm
         title="Request a Free Estimate in Riverton, UT"
-        subtitle="A licensed local roofing contractor will call you back — usually within the hour."
+        subtitle="A local roofing contractor will call you back."
         elementId="riverton-form"
       />
     </div>
@@ -210,7 +210,7 @@ const breadcrumbSchema = {
         We serve Riverton and the surrounding communities including <a href="/areas/herriman">Herriman</a>,
         <a href="/areas/south-jordan">South Jordan</a>, <a href="/areas/west-jordan">West Jordan</a>,
         <a href="/areas/sandy">Sandy</a>, and <a href="/areas/draper">Draper</a>.
-        Same-day response available throughout all of Salt Lake County.
+        Free estimates throughout all of Salt Lake County.
       </p>
     </div>
   </section>
@@ -219,9 +219,9 @@ const breadcrumbSchema = {
   <section class="cta-strip">
     <div class="container">
       <h2>Riverton Roof Emergency? Call Now.</h2>
-      <p>Same-day response throughout Riverton (84065) and all of south Salt Lake County.</p>
+      <p>Free estimates throughout Riverton (84065) and all of south Salt Lake County.</p>
       <div class="cta-strip__actions">
-        <a href={phoneHref} class="btn btn--accent btn--lg">📞 {phone} — Available 24/7</a>
+        <a href={phoneHref} class="btn btn--accent btn--lg">📞 {phone}</a>
       </div>
     </div>
   </section>
