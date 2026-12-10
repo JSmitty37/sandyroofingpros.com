@@ -18,30 +18,19 @@ const {
 } = Astro.props;
 
 const siteUrl = 'https://sandyroofingpros.com';
-const canonical = canonicalUrl ? `${siteUrl}${canonicalUrl}` : `${siteUrl}${Astro.url.pathname}`;
+const rawPath = canonicalUrl ?? Astro.url.pathname;
+// GitHub Pages serves each page at a trailing-slash URL; point canonicals there to avoid redirects.
+const canonicalPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const canonical = `${siteUrl}${canonicalPath}`;
 
 const schemaOrg = {
   "@context": "https://schema.org",
-  "@type": "RoofingContractor",
+  "@type": "HomeAndConstructionBusiness",
   "name": "Sandy Roofing Pros",
-  "description": "Emergency roof leak repair and storm damage restoration serving Sandy, Utah and Salt Lake County. 24/7 availability.",
+  "description": "Sandy Roofing Pros connects homeowners in Sandy, Utah and Salt Lake County with independent local roofing contractors for free estimates. We do not perform roofing work ourselves.",
   "url": siteUrl,
   "telephone": "+18015147004",
-  "priceRange": "$$",
   "image": `${siteUrl}/images/og-default.jpg`,
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Sandy",
-    "addressLocality": "Sandy",
-    "addressRegion": "UT",
-    "addressCountry": "US",
-    "postalCode": "84070"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 40.5922,
-    "longitude": -111.8919
-  },
   "areaServed": [
     { "@type": "City", "name": "Sandy", "sameAs": "https://en.wikipedia.org/wiki/Sandy,_Utah" },
     { "@type": "City", "name": "Draper", "sameAs": "https://en.wikipedia.org/wiki/Draper,_Utah" },
