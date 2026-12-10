@@ -3,13 +3,13 @@
 Local lead generation site built with [Astro](https://astro.build) targeting homeowners in Sandy, Utah and Salt Lake County needing emergency roof repair.
 
 **Domain:** sandyroofingpros.com  
-**Phone:** (801) 555-0100 ← replace with your real CallRail number before going live
+**Phone:** (801) 514-7004 ← replace with your real CallRail number before going live
 
 ---
 
 ## Before You Deploy: Checklist
 
-- [ ] Replace `(801) 555-0100` with your real CallRail number (see "Updating the Phone Number" below)
+- [ ] Replace `(801) 514-7004` with your real CallRail number (see "Updating the Phone Number" below)
 - [ ] Set up a form backend and replace the Formspree placeholder (see "Setting Up the Lead Form" below)
 - [ ] Push the repo to GitHub
 - [ ] Enable GitHub Pages with GitHub Actions as the source
@@ -148,7 +148,7 @@ This project already has a `public/CNAME` file containing `sandyroofingpros.com`
 
 The phone number appears in three places. Do a find-and-replace across the project before going live:
 
-**Find:** `(801) 555-0100`  
+**Find:** `(801) 514-7004`  
 **Replace with:** your real CallRail number (e.g., `(801) 555-1234`)
 
 **Also update the `tel:` href:**  
