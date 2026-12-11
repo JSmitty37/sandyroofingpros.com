@@ -9,7 +9,7 @@ const localServiceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "Roof Repair in West Jordan, UT",
-  "description": "Emergency roof repair, storm damage restoration, and roof inspections serving West Jordan, Utah. Same-day response. Free estimates.",
+  "description": "Emergency roof repair, storm damage restoration, and roof inspections serving West Jordan, Utah. Free estimates.",
   "areaServed": {
     "@type": "City",
     "name": "West Jordan",
@@ -21,7 +21,7 @@ const localServiceSchema = {
     "sameAs": "https://en.wikipedia.org/wiki/West_Jordan,_Utah"
   },
   "provider": {
-    "@type": "RoofingContractor",
+    "@type": "HomeAndConstructionBusiness",
     "name": "Sandy Roofing Pros",
     "url": "https://sandyroofingpros.com",
     "telephone": "+18015147004"
@@ -34,15 +34,15 @@ const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sandyroofingpros.com" },
-    { "@type": "ListItem", "position": 2, "name": "Service Area", "item": "https://sandyroofingpros.com/service-area" },
-    { "@type": "ListItem", "position": 3, "name": "West Jordan, UT", "item": "https://sandyroofingpros.com/areas/west-jordan" }
+    { "@type": "ListItem", "position": 2, "name": "Service Area", "item": "https://sandyroofingpros.com/service-area/" },
+    { "@type": "ListItem", "position": 3, "name": "West Jordan, UT", "item": "https://sandyroofingpros.com/areas/west-jordan/" }
   ]
 };
 ---
 
 <BaseLayout
-  title="Roof Repair in West Jordan, UT | Sandy Roofing Pros — Emergency & Storm Damage"
-  description="Emergency roof repair and storm damage restoration in West Jordan, Utah. Licensed local contractors serving Bingham Junction, South Towne, and all West Jordan neighborhoods. Free estimates."
+  title="Roof Repair in West Jordan, UT | Sandy Roofing Pros"
+  description="Emergency roof repair and storm damage help in West Jordan, Utah. Get matched with an independent local roofer. Free estimates."
   canonicalUrl="/areas/west-jordan"
 >
 
@@ -71,8 +71,8 @@ const breadcrumbSchema = {
   <div class="trust-bar">
     <div class="container">
       <ul class="trust-bar__list">
-        <li class="trust-bar__item"><span class="trust-bar__icon">⚡</span><span>Same-Day Response</span></li>
-        <li class="trust-bar__item"><span class="trust-bar__icon">✅</span><span>Licensed Utah Contractors</span></li>
+        <li class="trust-bar__item"><span class="trust-bar__icon">⚡</span><span>No Obligation</span></li>
+        <li class="trust-bar__item"><span class="trust-bar__icon">✅</span><span>Independent Local Roofers</span></li>
         <li class="trust-bar__item"><span class="trust-bar__icon">💲</span><span>Free Estimates</span></li>
         <li class="trust-bar__item"><span class="trust-bar__icon">🛡️</span><span>Insurance Claims Assisted</span></li>
         <li class="trust-bar__item"><span class="trust-bar__icon">📍</span><span>West Jordan, UT 84084</span></li>
@@ -148,21 +148,21 @@ const breadcrumbSchema = {
           <div class="why-item__icon">🚨</div>
           <div class="why-item__text">
             <h3>Emergency Leak Repair</h3>
-            <p>Active leak in your West Jordan home? We dispatch a licensed contractor same day — no waiting until next week. Water damage spreads fast; we stop it at the source.</p>
+            <p>Active leak in your West Jordan home? Call and we'll connect you with a local roofer. Water damage spreads fast, so act quickly.</p>
           </div>
         </li>
         <li class="why-item">
           <div class="why-item__icon">🌩️</div>
           <div class="why-item__text">
             <h3>Storm &amp; Hail Damage</h3>
-            <p>After every major storm, West Jordan roofs take damage that isn't always visible from the ground. We inspect, document, and repair — with full insurance claim support built in.</p>
+            <p>After every major storm, West Jordan roofs take damage that isn't always visible from the ground. We'll connect you with a local roofer who can inspect, document, and repair.</p>
           </div>
         </li>
         <li class="why-item">
           <div class="why-item__icon">🔍</div>
           <div class="why-item__text">
             <h3>Roof Inspections</h3>
-            <p>Annual or pre-transaction inspections for West Jordan homeowners. We know which subdivision roof types are most likely to have issues and where to look first.</p>
+            <p>Annual or pre-transaction inspections for West Jordan homeowners. Ask the roofer which roof types in your subdivision tend to have issues.</p>
           </div>
         </li>
         <li class="why-item">
@@ -182,11 +182,11 @@ const breadcrumbSchema = {
       <div class="section-heading">
         <span class="section-heading__eyebrow">Free Estimate</span>
         <h2>Get a West Jordan Roofer Out Fast — It's Free</h2>
-        <p>Fill out the form and a licensed contractor serving West Jordan will follow up quickly.</p>
+        <p>Fill out the form and a local roofer serving West Jordan will follow up.</p>
       </div>
       <LeadForm
         title="Request a Free Estimate in West Jordan, UT"
-        subtitle="A licensed local roofing contractor will call you back — usually within the hour."
+        subtitle="A local roofing contractor will call you back."
         elementId="westjordan-form"
       />
     </div>
@@ -196,9 +196,9 @@ const breadcrumbSchema = {
   <section class="cta-strip">
     <div class="container">
       <h2>West Jordan Roof Emergency? Call Now.</h2>
-      <p>Same-day response available throughout West Jordan and Salt Lake County.</p>
+      <p>Free estimates throughout West Jordan and Salt Lake County.</p>
       <div class="cta-strip__actions">
-        <a href={phoneHref} class="btn btn--accent btn--lg">📞 {phone} — Available 24/7</a>
+        <a href={phoneHref} class="btn btn--accent btn--lg">📞 {phone}</a>
       </div>
     </div>
   </section>

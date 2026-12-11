@@ -20,7 +20,7 @@ const {
   <div data-fs-success class="fs-success">
     <p>
       ✅ <strong>Thank you — we received your request!</strong><br />
-      A licensed local roofing contractor will call you shortly. If this is an active
+      A local roofing contractor will call you. If this is an active
       leak, please also call us directly at <a href="tel:+18015147004">(801) 514-7004</a>.
     </p>
   </div>
@@ -123,8 +123,8 @@ const {
           Get Instant Help — It's Free
         </button>
         <p class="form-disclaimer">
-          By submitting this form you agree to be contacted by a licensed roofing contractor
-          serving your area. We do not sell or share your information. No spam, ever.
+          By submitting this form you agree to be contacted by a local roofing contractor
+          serving your area. We only share your information with the roofer we connect you with. No spam, ever.
         </p>
       </div>
 
@@ -167,10 +167,11 @@ const {
   }
 </style>
 
-<!-- Custom dual-submit: Formspree (archive/spam) + Make webhook (Notion + email alert) -->
+<!-- Custom submit: Formspree (archive/spam) + Make webhook + Zapier hook (email alert to jackson@wasatchgrowthgroup.com) -->
 <script define:vars={{ elementId }}>
   const FORMSPREE_URL = 'https://formspree.io/f/mvzdjovl';
   const MAKE_WEBHOOK  = 'https://hook.us2.make.com/0hvtk7eovyrsp97idje1zuil4rd3bgvo';
+  const ZAPIER_HOOK   = 'https://hooks.zapier.com/hooks/catch/24209228/PBiHglUgs0ku0DWK/'; // emails each lead to jackson@wasatchgrowthgroup.com
 
   document.addEventListener('DOMContentLoaded', function () {
     const form       = document.getElementById(elementId);
@@ -210,6 +211,12 @@ const {
             headers: { 'Content-Type': 'text/plain' }, // text/plain = no preflight; Make auto-parses JSON body
             body:    JSON.stringify(data),
           }).catch(() => {}), // Make webhook failure is non-blocking
+          fetch(ZAPIER_HOOK, {
+            method:  'POST',
+            mode:    'no-cors',          // simple request, no preflight
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body:    new URLSearchParams(data).toString(),
+          }).catch(() => {}), // Zapier email alert failure is non-blocking
         ]);
 
         if (fsRes.ok) {
