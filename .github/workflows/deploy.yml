@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history so the sitemap can date each page from git
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
