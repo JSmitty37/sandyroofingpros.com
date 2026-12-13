@@ -167,11 +167,11 @@ const {
   }
 </style>
 
-<!-- Custom submit: Formspree (archive/spam) + Make webhook + Zapier hook (email alert to jackson@wasatchgrowthgroup.com) -->
+<!-- Custom submit: Formspree (archive/spam) + Make webhook + lead relay (Cloudflare Worker that forwards to the Zapier email alert) -->
 <script define:vars={{ elementId }}>
   const FORMSPREE_URL = 'https://formspree.io/f/mvzdjovl';
   const MAKE_WEBHOOK  = 'https://hook.us2.make.com/0hvtk7eovyrsp97idje1zuil4rd3bgvo';
-  const ZAPIER_HOOK   = 'https://hooks.zapier.com/hooks/catch/24209228/PBiHglUgs0ku0DWK/'; // emails each lead to jackson@wasatchgrowthgroup.com
+  const LEAD_RELAY    = 'https://sandy-roofing-lead-relay.jacksonrsmith.workers.dev/'; // Cloudflare relay; forwards to the Zapier email alert. Never put a hooks.zapier.com URL here.
 
   document.addEventListener('DOMContentLoaded', function () {
     const form       = document.getElementById(elementId);
@@ -211,12 +211,12 @@ const {
             headers: { 'Content-Type': 'text/plain' }, // text/plain = no preflight; Make auto-parses JSON body
             body:    JSON.stringify(data),
           }).catch(() => {}), // Make webhook failure is non-blocking
-          fetch(ZAPIER_HOOK, {
+          fetch(LEAD_RELAY, {
             method:  'POST',
-            mode:    'no-cors',          // simple request, no preflight
+            mode:    'no-cors',          // simple request, no preflight; the relay keeps the Zapier hook secret
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body:    new URLSearchParams(data).toString(),
-          }).catch(() => {}), // Zapier email alert failure is non-blocking
+          }).catch(() => {}), // relay / Zapier email alert failure is non-blocking
         ]);
 
         if (fsRes.ok) {
