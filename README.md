@@ -244,3 +244,18 @@ This initial build focuses on content, structure, and SEO. When you're ready to 
 - All styles live in `src/styles/global.css` — edit CSS variables at the top of that file to change the color scheme globally
 - The primary color is `--color-primary: #B91C1C` (dark red)
 - Consider adding [Tailwind CSS](https://docs.astro.build/en/guides/integrations-guide/tailwind/) via `npx astro add tailwind` for the design pass
+
+---
+
+## Lead relay
+
+The lead form's Zapier email alert goes through a Cloudflare Worker (`lead-relay/`), not straight to
+Zapier. The worker keeps the Zapier Catch Hook URL as the secret `ZAPIER_HOOK_URL`, checks the request
+comes from this site (`ALLOWED_ORIGINS`), drops posts with no phone or email, and forwards the same
+fields. Never commit a `hooks.zapier.com` URL: anything in this repo is public. The `secret-scan`
+workflow (gitleaks, `.gitleaks.toml`) fails a push that contains one.
+
+To deploy the worker: Cloudflare dashboard > Workers > `sandy-roofing-lead-relay` > edit code (paste
+`lead-relay/worker.js`), then Settings > Variables: `ZAPIER_HOOK_URL` as a **Secret**, plus
+`ALLOWED_ORIGINS`. Or `npx wrangler deploy` inside `lead-relay/` and
+`npx wrangler secret put ZAPIER_HOOK_URL`.
