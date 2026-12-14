@@ -1,0 +1,40 @@
+---
+interface Source { name: string; url: string; }
+interface Props {
+  city: string;
+  heading: string;
+  intro: string;
+  items: string[];   // short HTML strings with inline source links
+  sources: Source[];
+}
+const { city, heading, intro, items, sources } = Astro.props;
+---
+
+<section class="section section--alt local-rules">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-heading__eyebrow">{city} Roofing Rules</span>
+      <h2>{heading}</h2>
+      <p>{intro}</p>
+    </div>
+    <ul class="local-rules__list">
+      {items.map((item) => <li set:html={item} />)}
+    </ul>
+    <div class="local-rules__sources">
+      <h3>Sources</h3>
+      <ul>
+        {sources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}
+      </ul>
+      <p class="local-rules__note">Rules change. Check with the city before work starts.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .local-rules__list { max-width: 820px; margin: 0 auto 2rem; padding-left: 1.25rem; line-height: 1.7; color: #374151; }
+  .local-rules__list li { margin-bottom: 0.75rem; }
+  .local-rules__sources { max-width: 820px; margin: 0 auto; font-size: 0.9rem; color: #475569; }
+  .local-rules__sources h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+  .local-rules__sources ul { padding-left: 1.25rem; margin-bottom: 0.5rem; }
+  .local-rules__note { font-size: 0.85rem; color: #64748B; }
+</style>

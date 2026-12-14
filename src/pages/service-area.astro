@@ -25,7 +25,7 @@ const cities = [
     state: "UT",
     desc: "Daybreak, the Mountain View Corridor, or older South Jordan neighborhoods — we can connect you with a local roofer.",
     zip: "84009",
-    href: "/areas/south-jordan",
+    href: "#south-jordan",
   },
   {
     name: "Murray",
@@ -46,7 +46,7 @@ const cities = [
     state: "UT",
     desc: "Established neighborhoods along 7800 South or newer homes near the Mountain View Corridor — we can connect you with a local roofer.",
     zip: "84084",
-    href: "/areas/west-jordan",
+    href: "#west-jordan",
   },
   {
     name: "Salt Lake City",
@@ -55,6 +55,63 @@ const cities = [
     zip: "84101",
     href: "/areas/salt-lake-city",
   },
+  {
+    name: "Cottonwood Heights",
+    state: "UT",
+    desc: "Canyon Rim to the neighborhoods near the canyon mouths, where snow load matters. We can connect you with a local roofer.",
+    zip: "84093",
+    href: "/areas/cottonwood-heights",
+  },
+  {
+    name: "Herriman",
+    state: "UT",
+    desc: "Newer subdivisions and homes still under a builder warranty. We can connect you with a local roofer.",
+    zip: "84096",
+    href: "/areas/herriman",
+  },
+  {
+    name: "Riverton",
+    state: "UT",
+    desc: "From the older neighborhoods near Redwood Road to newer builds on the west side. We can connect you with a local roofer.",
+    zip: "84065",
+    href: "#riverton",
+  },
+];
+
+const A = (url, text) => `<a href="${url}" rel="noopener">${text}</a>`;
+const moreCities = [
+  {
+    id: "south-jordan",
+    name: "South Jordan",
+    items: [
+      `South Jordan's building FAQ sends permit questions to 801-446-4357 (HELP). Call before work starts to ask whether your roof job needs a permit (${A('https://sjc.utah.gov/m/faq?cat=29', 'South Jordan building FAQ')}).`,
+      "If your home is in an HOA, read its rules on roof color and material before you sign a contract.",
+    ],
+  },
+  {
+    id: "west-jordan",
+    name: "West Jordan",
+    items: [
+      `West Jordan's Building & Safety Division takes permit applications through the West Jordan Public Portal. For permit, inspection, or code questions, call 801-569-5050 (${A('https://www.westjordan.utah.gov/community-development/building-and-safety/', 'West Jordan Building & Safety')}).`,
+      `The city's monthly permit reports list "Roof Removal and Replacement" as its own permit type (${A('https://westjordan.utah.gov/wp-content/uploads/2025/03/02.FEB-2025-1.pdf', 'West Jordan permit report, Feb. 2025')}).`,
+    ],
+  },
+  {
+    id: "riverton",
+    name: "Riverton",
+    items: [
+      `Riverton says building permits are required by Utah law and city ordinance, and that skipping a required permit is a class B misdemeanor (${A('https://www.rivertonutah.gov/building/applications.php', 'Riverton building applications')}).`,
+      `Building department questions: 801-208-3138 (${A('https://www.rivertonutah.gov/building/applications.php', 'Riverton building applications')}). Ask your roofer whether your job needs a permit and who will apply.`,
+    ],
+  },
+];
+const moreSources = [
+  { name: "South Jordan: Building FAQ", url: "https://sjc.utah.gov/m/faq?cat=29" },
+  { name: "West Jordan: Building & Safety", url: "https://www.westjordan.utah.gov/community-development/building-and-safety/" },
+  { name: "West Jordan: Building permit report, February 2025 (PDF)", url: "https://westjordan.utah.gov/wp-content/uploads/2025/03/02.FEB-2025-1.pdf" },
+  { name: "Riverton: Building Applications", url: "https://www.rivertonutah.gov/building/applications.php" },
+  { name: "Herriman: Building FAQ (state license rule)", url: "https://www.herriman.gov/building-faqs" },
+  { name: "Utah Division of Professional Licensing: license lookup", url: "https://secure.utah.gov/llv/search/index.html" },
 ];
 ---
 
@@ -94,12 +151,61 @@ const cities = [
             <p>{city.desc}</p>
             {city.href && (
               <a href={city.href} style="font-size:0.88rem; font-weight:600; color:var(--color-accent); text-decoration:none;">
-                {city.name} roofing details →
+                {city.href.startsWith("#") ? `${city.name} permit notes ↓` : `${city.name} roofing details →`}
               </a>
             )}
           </div>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- More Cities (sourced) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__eyebrow">Local Permit Notes</span>
+        <h2>South Jordan, West Jordan, and Riverton</h2>
+        <p>
+          These cities don't have their own page yet. Here's what each city says about permits.
+          Every roofer doing permitted work in Utah almost always needs a state license
+          (<a href="https://www.herriman.gov/building-faqs" rel="noopener">Herriman building FAQ</a>), so look them up on the
+          <a href="https://secure.utah.gov/llv/search/index.html" rel="noopener">state license lookup</a> before you sign.
+        </p>
+      </div>
+      {moreCities.map((c) => (
+        <div class="more-city" id={c.id}>
+          <h3>Roofing in {c.name}, UT</h3>
+          <ul>
+            {c.items.map((i) => <li set:html={i} />)}
+          </ul>
+        </div>
+      ))}
+      <div class="more-city__sources">
+        <h3>Sources</h3>
+        <ul>
+          {moreSources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__eyebrow">Before You Call</span>
+        <h2>Roofing Guides for Salt Lake County Homeowners</h2>
+      </div>
+      <ul class="guide-links">
+        <li><a href="/blog/emergency-roof-leak-repair-sandy-utah/">What to do when your roof starts leaking</a></li>
+        <li><a href="/blog/how-to-spot-storm-damage/">How to spot storm damage on your roof</a></li>
+        <li><a href="/blog/hail-damage-roof-repair-salt-lake-city/">Hail damage in Salt Lake City and Sandy</a></li>
+        <li><a href="/blog/roof-insurance-claim-utah/">How to file a roof insurance claim in Utah</a></li>
+        <li><a href="/blog/roof-repair-cost-utah/">What roof repair costs in Utah</a></li>
+        <li><a href="/insurance-claims/">Storm damage and insurance claims</a></li>
+        <li><a href="/faq/">Roofing FAQ</a></li>
+      </ul>
     </div>
   </section>
 
@@ -180,4 +286,12 @@ const cities = [
     </div>
   </section>
 
+  <style>
+    .guide-links { max-width: 820px; margin: 0 auto; padding-left: 1.25rem; line-height: 2; }
+    .more-city { max-width: 820px; margin: 0 auto 1.75rem; scroll-margin-top: 6rem; }
+    .more-city h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .more-city ul, .more-city__sources ul { padding-left: 1.25rem; line-height: 1.7; color: #374151; }
+    .more-city li { margin-bottom: 0.5rem; }
+    .more-city__sources { max-width: 820px; margin: 0 auto; font-size: 0.9rem; color: #475569; }
+  </style>
 </BaseLayout>

@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import LocalRules from '../../components/LocalRules.astro';
+
+const localRules = {"city": "Midvale", "heading": "Midvale's Permit and Inspection Rules", "intro": "Midvale lists re-roofs by name among the jobs that need a permit.", "items": ["Midvale says re-roofs, siding, and window replacement all need a building permit and building inspections. The exceptions it lists are small detached buildings and cosmetic work like paint, carpet, and tile (<a href=\"https://www.midvale.utah.gov/government/departments/community_development/building___safety.php\" rel=\"noopener\">Midvale Building & Safety</a>).", "Midvale does building inspections between 8:00 a.m. and 3:00 p.m., and asks for requests at least 24 hours ahead (<a href=\"https://www.midvale.utah.gov/government/departments/community_development/building___safety.php\" rel=\"noopener\">Midvale Building & Safety</a>).", "What that means for you: ask your roofer to build inspection timing into the schedule, so the job isn't left half-done waiting."], "sources": [{"name": "Midvale City: Building & Safety", "url": "https://www.midvale.utah.gov/government/departments/community_development/building___safety.php"}, {"name": "Herriman: Building FAQ (state license rule)", "url": "https://www.herriman.gov/building-faqs"}, {"name": "Utah Division of Professional Licensing: license lookup", "url": "https://secure.utah.gov/llv/search/index.html"}]};
 
 const phone = "(801) 514-7004";
 const phoneHref = "tel:+18015147004";
@@ -111,6 +114,9 @@ const breadcrumbSchema = {
       </div>
     </div>
   </section>
+
+  <!-- Local Rules (sourced) -->
+  <LocalRules {...localRules} />
 
   <!-- Services -->
   <section class="section section--alt">

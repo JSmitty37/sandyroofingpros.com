@@ -3,4 +3,10 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://sandyroofingpros.com',
   output: 'static',
+  // City pages merged into /service-area/ (Dec 2026). Old URLs forward to the matching section.
+  redirects: {
+    '/areas/south-jordan': '/service-area/#south-jordan',
+    '/areas/west-jordan': '/service-area/#west-jordan',
+    '/areas/riverton': '/service-area/#riverton',
+  },
 });

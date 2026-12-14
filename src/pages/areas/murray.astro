@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import LocalRules from '../../components/LocalRules.astro';
+
+const localRules = {"city": "Murray", "heading": "What Murray's Re-Roof Form Checks", "intro": "Murray's re-roof form goes in with the permit application. It lists the details the city looks at.", "items": ["Ice barrier: at least two layers of underlayment cemented together, reaching at least 24 inches inside the outside wall line. On roofs 8:12 or steeper, it must run at least 36 inches up the slope (<a href=\"https://murray.utah.gov/DocumentCenter/View/15199/Re-Roof-Form-03222024\" rel=\"noopener\">Murray re-roof form</a>).", "Asphalt shingles are only allowed on slopes of 2:12 or steeper. Between 2:12 and 4:12, the underlayment must be two layers (<a href=\"https://murray.utah.gov/DocumentCenter/View/15199/Re-Roof-Form-03222024\" rel=\"noopener\">Murray re-roof form</a>).", "Drip edge must be fastened at least every 12 inches, and attic ventilation must be at least 1/150 of the vented space (<a href=\"https://murray.utah.gov/DocumentCenter/View/15199/Re-Roof-Form-03222024\" rel=\"noopener\">Murray re-roof form</a>).", "An asphalt re-roof is inspected at the sheathing, weather barrier, flashing, ice barrier, and final stages (<a href=\"https://murray.utah.gov/DocumentCenter/View/15199/Re-Roof-Form-03222024\" rel=\"noopener\">Murray re-roof form</a>). Building Division: 801-270-2431 (<a href=\"https://murray.utah.gov/339/Building-Inspection\" rel=\"noopener\">Murray Building Inspection</a>)."], "sources": [{"name": "Murray City: Re-Roof Form (PDF)", "url": "https://murray.utah.gov/DocumentCenter/View/15199/Re-Roof-Form-03222024"}, {"name": "Murray City: Building Inspection", "url": "https://murray.utah.gov/339/Building-Inspection"}, {"name": "Herriman: Building FAQ (state license rule)", "url": "https://www.herriman.gov/building-faqs"}, {"name": "Utah Division of Professional Licensing: license lookup", "url": "https://secure.utah.gov/llv/search/index.html"}]};
 
 const phone = "(801) 514-7004";
 const phoneHref = "tel:+18015147004";
@@ -111,6 +114,9 @@ const breadcrumbSchema = {
       </div>
     </div>
   </section>
+
+  <!-- Local Rules (sourced) -->
+  <LocalRules {...localRules} />
 
   <!-- Services -->
   <section class="section section--alt">
