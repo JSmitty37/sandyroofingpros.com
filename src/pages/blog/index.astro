@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = [
+  {
+    href: '/blog/emergency-roof-leak-repair-sandy-utah/',
+    title: 'Emergency Roof Leak Repair in Sandy, UT',
+    summary: 'What to do first when your roof starts leaking, what affects the cost, and how insurance handles leaks.',
+  },
+  {
+    href: '/blog/hail-damage-roof-repair-salt-lake-city/',
+    title: 'Hail Damage Roof Repair in Salt Lake City and Sandy',
+    summary: 'How to spot hail damage on a Utah roof and what to know before you file a claim.',
+  },
+  {
+    href: '/blog/roof-insurance-claim-utah/',
+    title: 'How to File a Roof Insurance Claim in Utah',
+    summary: 'Photos, the adjuster visit, ACV vs. RCV, and how to avoid an underpaid claim.',
+  },
+  {
+    href: '/blog/roof-repair-cost-utah/',
+    title: 'How Much Does Roof Repair Cost in Utah?',
+    summary: 'What drives roof repair prices in Salt Lake County, from small leaks to storm damage.',
+  },
+  {
+    href: '/blog/how-to-spot-storm-damage/',
+    title: 'How to Spot Storm Damage on Your Roof',
+    summary: 'A simple checklist for Sandy homeowners after hail or high wind.',
+  },
+];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sandyroofingpros.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://sandyroofingpros.com/blog/" }
+  ]
+};
+---
+
+<BaseLayout
+  title="Roofing Guides for Utah Homeowners | Sandy Roofing Pros"
+  description="Plain-English guides on roof leaks, hail and storm damage, insurance claims, and repair costs for homeowners in Sandy and Salt Lake County, Utah."
+  canonicalUrl="/blog/"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Roofing Guides for Utah Homeowners</h1>
+      <p>Short, plain-English guides on leaks, storm damage, insurance claims, and costs in Salt Lake County.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ul class="blog-list">
+        {posts.map((p) => (
+          <li class="blog-list__item">
+            <h2><a href={p.href}>{p.title}</a></h2>
+            <p>{p.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <style>
+    .blog-list { list-style: none; padding: 0; margin: 0 auto; max-width: 800px; display: grid; gap: 1.5rem; }
+    .blog-list__item { border: 1px solid #E2E8F0; border-radius: 8px; padding: 1.25rem 1.5rem; background: #fff; }
+    .blog-list__item h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+    .blog-list__item p { margin: 0; color: #475569; line-height: 1.6; }
+  </style>
+</BaseLayout>

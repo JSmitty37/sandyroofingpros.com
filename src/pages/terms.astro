@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const phone = "(801) 514-7004";
+const phoneHref = "tel:+18015147004";
+---
+
+<BaseLayout
+  title="Terms of Use | Sandy Roofing Pros"
+  description="The terms for using the Sandy Roofing Pros website and requesting a free roofing estimate in Sandy and Salt Lake County, Utah."
+  canonicalUrl="/terms/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Terms of Use</h1>
+      <p>Last updated: December 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-copy">
+      <h2>What this site is</h2>
+      <p>
+        Sandy Roofing Pros ("we" or "us") is a referral service for homeowners in Sandy
+        and Salt Lake County, Utah. The only public contact for this site is
+        <a href={phoneHref}>{phone}</a>.
+      </p>
+
+      <h2>We are not the roofing contractor</h2>
+      <p>
+        We connect you with an independent local roofing contractor. We are not that
+        contractor, and we do not do roofing work. If you hire the contractor, your
+        agreement for the work is with them. The contractor is responsible for its own
+        estimates, scheduling, materials, permits, and the quality of its work.
+      </p>
+      <p>
+        Before you hire anyone, check their license with the
+        <a href="https://secure.utah.gov/llv/search/index.html" rel="noopener">Utah Division of Professional Licensing</a>
+        and get a written estimate.
+      </p>
+
+      <h2>No guarantee of price, timing, or work</h2>
+      <p>
+        Asking for an estimate does not guarantee a price, a visit time, or that a
+        contractor will be available. We do not guarantee any contractor's pricing,
+        schedule, or work.
+      </p>
+
+      <h2>Free estimates</h2>
+      <p>
+        Asking for an estimate is free, and you never have to hire anyone. Please give
+        accurate details so a local contractor can tell whether they can help.
+      </p>
+
+      <h2>Using this site</h2>
+      <p>
+        You may use this site to learn about roofing in our area and to request an
+        estimate. Do not send false information, try to break the site, or use it for
+        anything unlawful.
+      </p>
+
+      <h2>Information on this site</h2>
+      <p>
+        Our guides are general information, not legal, insurance, or building advice.
+        Rules and prices change. Check with your city, your insurer, or a contractor
+        before you make a decision.
+      </p>
+
+      <h2>Limitation of liability</h2>
+      <p>
+        This site is provided as-is. To the fullest extent the law allows, Sandy Roofing
+        Pros is not liable for indirect or consequential damages from your use of the
+        site, or for any contractor's acts, pricing, scheduling, or work.
+      </p>
+
+      <h2>Privacy</h2>
+      <p>How we handle your information is explained in our <a href="/privacy/">Privacy Policy</a>.</p>
+
+      <h2>Utah law</h2>
+      <p>These terms are governed by the laws of the State of Utah.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about these terms? Call <a href={phoneHref}>{phone}</a>.</p>
+    </div>
+  </section>
+
+  <style>
+    .legal-copy { max-width: 800px; }
+    .legal-copy h2 { font-size: 1.35rem; margin: 2rem 0 0.75rem; }
+    .legal-copy p { line-height: 1.7; color: #374151; }
+  </style>
+</BaseLayout>
