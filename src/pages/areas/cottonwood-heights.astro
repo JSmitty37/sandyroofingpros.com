@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import LocalRules from '../../components/LocalRules.astro';
+
+const localRules = {"city": "Cottonwood Heights", "heading": "What Cottonwood Heights Says About Codes and Snow Loads", "intro": "Homes near the canyon mouths carry heavy snow. Here's what the city's building code page says.", "items": ["Cottonwood Heights enforces the 2021 International Residential Code, with Utah's state amendments (<a href=\"https://www.cottonwoodheights.utah.gov/city-services/building/codes-and-standards\" rel=\"noopener\">city codes and standards</a>).", "The city says roof snow loads must use Utah State University's snow load study data, and it lists a ground snow load of 43 to 57 psf for drifting (<a href=\"https://www.cottonwoodheights.utah.gov/city-services/building/codes-and-standards\" rel=\"noopener\">city codes and standards</a>).", "What that means for you: if you're switching to a heavier roofing material, such as tile or a second layer, ask the roofer whether the framing needs to be checked first."], "sources": [{"name": "Cottonwood Heights: Codes and Standards", "url": "https://www.cottonwoodheights.utah.gov/city-services/building/codes-and-standards"}, {"name": "Cottonwood Heights: Building Permits", "url": "https://www.cottonwoodheights.utah.gov/city-services/building-permits"}, {"name": "Herriman: Building FAQ (state license rule)", "url": "https://www.herriman.gov/building-faqs"}, {"name": "Utah Division of Professional Licensing: license lookup", "url": "https://secure.utah.gov/llv/search/index.html"}]};
 
 const phone = "(801) 514-7004";
 const phoneHref = "tel:+18015147004";
@@ -111,6 +114,9 @@ const breadcrumbSchema = {
       </div>
     </div>
   </section>
+
+  <!-- Local Rules (sourced) -->
+  <LocalRules {...localRules} />
 
   <!-- Services -->
   <section class="section section--alt">

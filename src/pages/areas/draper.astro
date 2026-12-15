@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import LocalRules from '../../components/LocalRules.astro';
+
+const localRules = {"city": "Draper", "heading": "Draper's Roofing Permit Policy", "intro": "Draper publishes a roofing permit policy that spells out when you need a permit.", "items": ["A roof recover (new shingles over the old ones) and a roof replacement (tear-off down to the deck) both need a permit from the city (<a href=\"https://www.draperutah.gov/media/14kn2zbn/roofing-permit-policy.pdf\" rel=\"noopener\">Draper roofing permit policy</a>).", "A true repair does not need a permit. The policy limits a repair to replacing the damaged area only, and the maker's instructions must still be followed (<a href=\"https://www.draperutah.gov/media/14kn2zbn/roofing-permit-policy.pdf\" rel=\"noopener\">Draper roofing permit policy</a>).", "In Draper's wildland-urban interface areas, if 25% or more of the roof is replaced within 12 months, the new covering has to meet the rules for new construction (<a href=\"https://www.draperutah.gov/media/14kn2zbn/roofing-permit-policy.pdf\" rel=\"noopener\">Draper roofing permit policy</a>). If you live near the foothills or Suncrest, ask the roofer whether your home is in one of these areas.", "Draper handles permits and inspections through its online portal. Building office: (801) 576-6399 (<a href=\"https://www.draperutah.gov/business-development/building-and-renovating/building-permits/\" rel=\"noopener\">Draper building permits</a>)."], "sources": [{"name": "Draper City: Roofing Permit Policy (PDF)", "url": "https://www.draperutah.gov/media/14kn2zbn/roofing-permit-policy.pdf"}, {"name": "Draper City: Building Permits", "url": "https://www.draperutah.gov/business-development/building-and-renovating/building-permits/"}, {"name": "Herriman: Building FAQ (state license rule)", "url": "https://www.herriman.gov/building-faqs"}, {"name": "Utah Division of Professional Licensing: license lookup", "url": "https://secure.utah.gov/llv/search/index.html"}]};
 
 const phone = "(801) 514-7004";
 const phoneHref = "tel:+18015147004";
@@ -74,6 +77,9 @@ const phoneHref = "tel:+18015147004";
       </div>
     </div>
   </section>
+
+  <!-- Local Rules (sourced) -->
+  <LocalRules {...localRules} />
 
   <!-- Services -->
   <section class="section section--alt">

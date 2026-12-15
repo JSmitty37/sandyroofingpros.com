@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import LocalRules from '../../components/LocalRules.astro';
+
+const localRules = {"city": "Salt Lake City", "heading": "Salt Lake City's Re-Roof Questionnaire", "intro": "Salt Lake City reviews every re-roof with a questionnaire, mostly to check the weight on the roof.", "items": ["A permit is required to re-roof in Salt Lake City, and the re-roofing questionnaire goes in with the permit application (<a href=\"https://www.slc.gov/buildingservices/?p=13660\" rel=\"noopener\">SLC re-roofing questionnaire</a>).", "If the new roof adds more than 3 pounds per square foot, a Utah-licensed engineer has to confirm the existing framing can carry it (<a href=\"https://www.slc.gov/buildingservices/?p=13660\" rel=\"noopener\">SLC re-roofing questionnaire</a>). That can matter if you're moving to tile or another heavy material.", "If the roof already has two or more layers, you may need a full tear-off instead of another layer (<a href=\"https://www.slc.gov/buildingservices/2026/04/23/building-code-for-roofing/\" rel=\"noopener\">SLC building code for roofing</a>).", "Typical inspections are the deck or sheathing, the ice barrier or underlayment, and the final roof. In a local historic district, you need a Certificate of Appropriateness before the permit is issued (<a href=\"https://www.slc.gov/buildingservices/2026/04/23/building-code-for-roofing/\" rel=\"noopener\">SLC building code for roofing</a>)."], "sources": [{"name": "Salt Lake City Building Services: Re-Roofing Questionnaire", "url": "https://www.slc.gov/buildingservices/?p=13660"}, {"name": "Salt Lake City Building Services: Building Code for Roofing", "url": "https://www.slc.gov/buildingservices/2026/04/23/building-code-for-roofing/"}, {"name": "Herriman: Building FAQ (state license rule)", "url": "https://www.herriman.gov/building-faqs"}, {"name": "Utah Division of Professional Licensing: license lookup", "url": "https://secure.utah.gov/llv/search/index.html"}]};
 
 const phone = "(801) 514-7004";
 const phoneHref = "tel:+18015147004";
@@ -127,6 +130,9 @@ const breadcrumbSchema = {
       </div>
     </div>
   </section>
+
+  <!-- Local Rules (sourced) -->
+  <LocalRules {...localRules} />
 
   <!-- Services -->
   <section class="section">

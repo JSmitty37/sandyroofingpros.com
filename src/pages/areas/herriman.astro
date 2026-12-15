@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import LocalRules from '../../components/LocalRules.astro';
+
+const localRules = {"city": "Herriman", "heading": "Herriman's Re-Roof Inspections", "intro": "Herriman spells out what a full re-roof involves, step by step.", "items": ["Adding one layer of shingles doesn't need a permit, and no more than two layers are allowed (<a href=\"https://www.herriman.gov/reroofs\" rel=\"noopener\">Herriman re-roofs</a>).", "A tear-off down to the wood sheathing needs a permit and usually two inspections: a mid-roof inspection after the old shingles are off and the flashing and ice and water shield are in place, and a final inspection when the job is done (<a href=\"https://www.herriman.gov/reroofs\" rel=\"noopener\">Herriman re-roofs</a>).", "Herriman asks for inspection requests by phone before 4:00 p.m. at 801-446-5327 (<a href=\"https://www.herriman.gov/reroofs\" rel=\"noopener\">Herriman re-roofs</a>). Ask your roofer who will schedule them."], "sources": [{"name": "Herriman: Re-Roofs", "url": "https://www.herriman.gov/reroofs"}, {"name": "Herriman: Building FAQ", "url": "https://www.herriman.gov/building-faqs"}, {"name": "Utah Division of Professional Licensing: license lookup", "url": "https://secure.utah.gov/llv/search/index.html"}]};
 
 const phone = "(801) 514-7004";
 const phoneHref = "tel:+18015147004";
@@ -112,6 +115,9 @@ const breadcrumbSchema = {
     </div>
   </section>
 
+  <!-- Local Rules (sourced) -->
+  <LocalRules {...localRules} />
+
   <!-- Services -->
   <section class="section section--alt">
     <div class="container">
@@ -177,8 +183,8 @@ const breadcrumbSchema = {
         <h2>Also Near Herriman</h2>
       </div>
       <p style="max-width:720px; margin: 0 auto; text-align:center; color:#374151;">
-        See our pages for <a href="/areas/riverton">Riverton</a>,
-        <a href="/areas/south-jordan">South Jordan</a>, <a href="/areas/west-jordan">West Jordan</a>,
+        See notes and pages for <a href="/service-area/#riverton">Riverton</a>,
+        <a href="/service-area/#south-jordan">South Jordan</a>, <a href="/service-area/#west-jordan">West Jordan</a>,
         <a href="/areas/draper">Draper</a>, and <a href="/">Sandy</a>.
       </p>
     </div>
