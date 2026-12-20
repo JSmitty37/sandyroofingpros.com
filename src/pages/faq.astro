@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const phone = "(801) 514-7004";
-const phoneHref = "tel:+18015147004";
 
 const faqs = [
   {
@@ -96,13 +94,9 @@ const faqSchema = {
 
       <div style="text-align:center; margin-top:3rem;">
         <p style="color:#64748B; margin-bottom:1.25rem;">
-          Still have questions? Call or fill out the form, and we'll connect you with a local roofer.
+          Still have questions? Fill out the form, and we'll connect you with a local roofer.
         </p>
-        <a href={phoneHref} class="btn btn--primary btn--lg">📞 {phone}</a>
-        <span style="display:block; margin:1rem 0; color:#94A3B8;">or</span>
-        <a href="/contact" class="btn btn--outline" style="color:#1E293B; border-color:#E2E8F0;">
-          Submit a Question Online
-        </a>
+        <a href="/contact/#contact-form-wrapper" class="btn btn--primary btn--lg">Get a Free Estimate</a>
       </div>
 
     </div>

@@ -2,8 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LeadForm from '../components/LeadForm.astro';
 
-const phone = "(801) 514-7004";
-const phoneHref = "tel:+18015147004";
 ---
 
 <BaseLayout
@@ -29,11 +27,8 @@ const phoneHref = "tel:+18015147004";
         or a roof inspection.
       </p>
       <div class="hero__ctas">
-        <a href={phoneHref} class="btn btn--primary btn--lg">
-          📞 Call Now for a Free Estimate
-        </a>
-        <a href="#get-estimate" class="btn btn--outline btn--lg">
-          Request Help Online
+        <a href="#get-estimate" class="btn btn--primary btn--lg">
+          Get a Free Estimate
         </a>
       </div>
     </div>
@@ -256,7 +251,7 @@ const phoneHref = "tel:+18015147004";
         <div class="service-card">
           <div class="service-card__body" style="text-align:center;">
             <div class="service-card__icon" style="font-size:2.5rem;">1️⃣</div>
-            <h3>You Call or Submit the Form</h3>
+            <h3>You Submit the Form</h3>
             <p>Tell us your location and what's happening. Takes 60 seconds. No account, no login, no commitment.</p>
           </div>
         </div>
@@ -348,17 +343,14 @@ const phoneHref = "tel:+18015147004";
   <!-- ===== FINAL CTA STRIP ===== -->
   <section class="cta-strip">
     <div class="container">
-      <h2>Roof Leaking Right Now? Call — Don't Google.</h2>
+      <h2>Roof Leaking Right Now? Request Help Online.</h2>
       <p>
         A slow drip in October becomes a ruined ceiling by February.
         We'll connect you with a local roofer.
       </p>
       <div class="cta-strip__actions">
-        <a href={phoneHref} class="btn btn--accent btn--lg">
-          📞 {phone} — Call Now
-        </a>
-        <a href="#get-estimate" class="btn btn--outline btn--lg">
-          Submit a Request Online
+        <a href="#get-estimate" class="btn btn--accent btn--lg">
+          Get a Free Estimate
         </a>
       </div>
     </div>

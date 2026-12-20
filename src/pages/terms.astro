@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const phone = "(801) 514-7004";
-const phoneHref = "tel:+18015147004";
 ---
 
 <BaseLayout
@@ -22,8 +20,8 @@ const phoneHref = "tel:+18015147004";
       <h2>What this site is</h2>
       <p>
         Sandy Roofing Pros ("we" or "us") is a referral service for homeowners in Sandy
-        and Salt Lake County, Utah. The only public contact for this site is
-        <a href={phoneHref}>{phone}</a>.
+        and Salt Lake County, Utah. The only public contact for this site is the
+        <a href="/contact/">estimate request form</a>.
       </p>
 
       <h2>We are not the roofing contractor</h2>
@@ -80,7 +78,7 @@ const phoneHref = "tel:+18015147004";
       <p>These terms are governed by the laws of the State of Utah.</p>
 
       <h2>Contact</h2>
-      <p>Questions about these terms? Call <a href={phoneHref}>{phone}</a>.</p>
+      <p>Questions about these terms? Send them through our <a href="/contact/">contact form</a>.</p>
     </div>
   </section>
 

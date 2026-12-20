@@ -2,8 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LeadForm from '../components/LeadForm.astro';
 
-const phone = "(801) 514-7004";
-const phoneHref = "tel:+18015147004";
 ---
 
 <BaseLayout
@@ -149,9 +147,9 @@ const phoneHref = "tel:+18015147004";
             Storm just hit your neighborhood?
           </p>
           <p style="color:#7F1D1D; margin-bottom:1rem;">
-            Don't wait. Call or fill out the form below, and we'll connect you with a local roofer for an inspection.
+            Don't wait. Fill out the form below, and we'll connect you with a local roofer for an inspection.
           </p>
-          <a href={phoneHref} class="btn btn--primary">📞 Call {phone}</a>
+          <a href="#insurance-form-wrapper" class="btn btn--primary">Request a Free Inspection</a>
         </div>
 
       </div>
