@@ -2,8 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeadForm from '../../components/LeadForm.astro';
 
-const phone = "(801) 514-7004";
-const phoneHref = "tel:+18015147004";
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -223,8 +221,8 @@ const breadcrumbSchema = {
   <div class="blog-content">
 
     <div class="emergency-cta-top">
-      <p>🚨 Active leak right now? Don't read — call.</p>
-      <a href={phoneHref} class="btn btn--primary btn--lg">📞 {phone}</a>
+      <p>🚨 Active leak right now? Skip ahead and send a request.</p>
+      <a href="#emergency-form-wrapper" class="btn btn--primary btn--lg">Request Help Online</a>
     </div>
 
     <p>
@@ -360,7 +358,7 @@ const breadcrumbSchema = {
       <a href="/service-area/#south-jordan">South Jordan</a>, <a href="/areas/murray">Murray</a>,
       <a href="/areas/midvale">Midvale</a>, <a href="/service-area/#west-jordan">West Jordan</a>,
       Cottonwood Heights, Herriman, Riverton, and <a href="/areas/salt-lake-city">Salt Lake City</a>.
-      Call now and we'll connect you with a local roofer.
+      Send a request and we'll connect you with a local roofer.
     </p>
 
     <!-- FAQ -->
@@ -388,11 +386,9 @@ const breadcrumbSchema = {
 
     <!-- CTA -->
     <div class="blog-cta">
-      <h2>Roof Leaking Right Now? Call and We'll Connect You With a Local Roofer.</h2>
+      <h2>Roof Leaking Right Now? Send a Request and We'll Connect You With a Local Roofer.</h2>
       <p>Emergency roofing help for Sandy, Draper, South Jordan, Murray, Midvale, and all of Salt Lake County.</p>
-      <a href={phoneHref} class="btn btn--accent btn--lg">📞 {phone} — Call Now</a>
-      <br/><br/>
-      <p style="color: rgba(255,255,255,0.75); font-size: 0.9rem;">Or submit the form below and we'll connect you with a local roofer.</p>
+      <a href="#emergency-form-wrapper" class="btn btn--accent btn--lg">Get a Free Estimate</a>
     </div>
 
     <LeadForm

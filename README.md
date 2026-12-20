@@ -3,13 +3,12 @@
 Local lead generation site built with [Astro](https://astro.build) targeting homeowners in Sandy, Utah and Salt Lake County needing emergency roof repair.
 
 **Domain:** sandyroofingpros.com  
-**Phone:** (801) 514-7004 ← replace with your real CallRail number before going live
+**Phone:** none. The site is form-only; the estimate form is the only contact.
 
 ---
 
 ## Before You Deploy: Checklist
 
-- [ ] Replace `(801) 514-7004` with your real CallRail number (see "Updating the Phone Number" below)
 - [ ] Set up a form backend and replace the Formspree placeholder (see "Setting Up the Lead Form" below)
 - [ ] Push the repo to GitHub
 - [ ] Enable GitHub Pages with GitHub Actions as the source
@@ -144,23 +143,9 @@ This project already has a `public/CNAME` file containing `sandyroofingpros.com`
 
 ---
 
-## Updating the Phone Number
+## Phone Number
 
-The phone number appears in three places. Do a find-and-replace across the project before going live:
-
-**Find:** `(801) 514-7004`  
-**Replace with:** your real CallRail number (e.g., `(801) 555-1234`)
-
-**Also update the `tel:` href:**  
-**Find:** `tel:+18015550100`  
-**Replace with:** your real number in E.164 format (e.g., `tel:+18015551234`)
-
-Files that contain the phone number:
-- `src/components/Header.astro`
-- `src/components/Footer.astro`
-- `src/pages/services.astro`
-- `src/pages/contact.astro`
-- `src/layouts/BaseLayout.astro` (schema markup)
+The site has no public phone number. Every call to action points to the estimate form (`LeadForm.astro`). Check with Jackson before adding a phone number, a click-to-call link, or a phone field in the schema.
 
 ---
 

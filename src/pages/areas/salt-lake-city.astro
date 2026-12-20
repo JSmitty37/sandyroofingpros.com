@@ -5,8 +5,6 @@ import LocalRules from '../../components/LocalRules.astro';
 
 const localRules = {"city": "Salt Lake City", "heading": "Salt Lake City's Re-Roof Questionnaire", "intro": "Salt Lake City reviews every re-roof with a questionnaire, mostly to check the weight on the roof.", "items": ["A permit is required to re-roof in Salt Lake City, and the re-roofing questionnaire goes in with the permit application (<a href=\"https://www.slc.gov/buildingservices/?p=13660\" rel=\"noopener\">SLC re-roofing questionnaire</a>).", "If the new roof adds more than 3 pounds per square foot, a Utah-licensed engineer has to confirm the existing framing can carry it (<a href=\"https://www.slc.gov/buildingservices/?p=13660\" rel=\"noopener\">SLC re-roofing questionnaire</a>). That can matter if you're moving to tile or another heavy material.", "If the roof already has two or more layers, you may need a full tear-off instead of another layer (<a href=\"https://www.slc.gov/buildingservices/2026/04/23/building-code-for-roofing/\" rel=\"noopener\">SLC building code for roofing</a>).", "Typical inspections are the deck or sheathing, the ice barrier or underlayment, and the final roof. In a local historic district, you need a Certificate of Appropriateness before the permit is issued (<a href=\"https://www.slc.gov/buildingservices/2026/04/23/building-code-for-roofing/\" rel=\"noopener\">SLC building code for roofing</a>)."], "sources": [{"name": "Salt Lake City Building Services: Re-Roofing Questionnaire", "url": "https://www.slc.gov/buildingservices/?p=13660"}, {"name": "Salt Lake City Building Services: Building Code for Roofing", "url": "https://www.slc.gov/buildingservices/2026/04/23/building-code-for-roofing/"}, {"name": "Herriman: Building FAQ (state license rule)", "url": "https://www.herriman.gov/building-faqs"}, {"name": "Utah Division of Professional Licensing: license lookup", "url": "https://secure.utah.gov/llv/search/index.html"}]};
 
-const phone = "(801) 514-7004";
-const phoneHref = "tel:+18015147004";
 
 const localServiceSchema = {
   "@context": "https://schema.org",
@@ -26,8 +24,7 @@ const localServiceSchema = {
   "provider": {
     "@type": "HomeAndConstructionBusiness",
     "name": "Sandy Roofing Pros",
-    "url": "https://sandyroofingpros.com",
-    "telephone": "+18015147004"
+    "url": "https://sandyroofingpros.com"
   },
   "serviceType": ["Emergency Roof Repair", "Storm Damage Repair", "Hail Damage Repair", "Roof Inspection"]
 };
@@ -58,11 +55,10 @@ const breadcrumbSchema = {
       <span class="area-badge">📍 Serving Salt Lake City, UT — All Neighborhoods</span>
       <h1>Roof Repair in Salt Lake City, UT — Emergency Service &amp; Storm Damage</h1>
       <p>
-        Roof leak or storm damage in Salt Lake City? Start with the steps below. Then call or send a request, and we'll connect you with an independent local roofer.
+        Roof leak or storm damage in Salt Lake City? Start with the steps below. Then send a request, and we'll connect you with an independent local roofer.
       </p>
       <div class="hero__ctas">
-        <a href={phoneHref} class="btn btn--primary btn--lg">📞 Call Now for a Free Estimate</a>
-        <a href="#get-estimate" class="btn btn--outline btn--lg">Request Help Online</a>
+        <a href="#get-estimate" class="btn btn--primary btn--lg">Get a Free Estimate</a>
       </div>
     </div>
   </section>
@@ -121,7 +117,7 @@ const breadcrumbSchema = {
       <div class="section-heading">
         <span class="section-heading__eyebrow">Salt Lake City Neighborhoods</span>
         <h2>From the Avenues to Rose Park</h2>
-        <p>Tell us your neighborhood when you call or send a request.</p>
+        <p>Tell us your neighborhood when you send a request.</p>
       </div>
       <div class="services-grid">
         <div class="service-card"><div class="service-card__body"><div class="service-card__icon">📍</div><h3>The Avenues</h3><p>Older homes can have complex roofs with chimneys and dormers. Ask the roofer about their experience with older homes.</p></div></div>
@@ -147,7 +143,7 @@ const breadcrumbSchema = {
           <div class="why-item__icon">🚨</div>
           <div class="why-item__text">
             <h3>Emergency Leak Repair</h3>
-            <p>Active leak in your SLC home? Call and we'll connect you with a local roofer who can stop the water first, then assess the damage.</p>
+            <p>Active leak in your SLC home? Send a request and we'll connect you with a local roofer who can stop the water first, then assess the damage.</p>
           </div>
         </li>
         <li class="why-item">
@@ -194,10 +190,10 @@ const breadcrumbSchema = {
   <!-- CTA Strip -->
   <section class="cta-strip">
     <div class="container">
-      <h2>Salt Lake City Roof Emergency? Call Now.</h2>
+      <h2>Salt Lake City Roof Emergency? Request Help Online.</h2>
       <p>Free estimates across all Salt Lake City neighborhoods.</p>
       <div class="cta-strip__actions">
-        <a href={phoneHref} class="btn btn--accent btn--lg">📞 {phone}</a>
+        <a href="#get-estimate" class="btn btn--accent btn--lg">Get a Free Estimate</a>
       </div>
     </div>
   </section>

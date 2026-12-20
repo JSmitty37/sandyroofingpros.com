@@ -5,8 +5,6 @@ import LocalRules from '../../components/LocalRules.astro';
 
 const localRules = {"city": "Cottonwood Heights", "heading": "What Cottonwood Heights Says About Codes and Snow Loads", "intro": "Homes near the canyon mouths carry heavy snow. Here's what the city's building code page says.", "items": ["Cottonwood Heights enforces the 2021 International Residential Code, with Utah's state amendments (<a href=\"https://www.cottonwoodheights.utah.gov/city-services/building/codes-and-standards\" rel=\"noopener\">city codes and standards</a>).", "The city says roof snow loads must use Utah State University's snow load study data, and it lists a ground snow load of 43 to 57 psf for drifting (<a href=\"https://www.cottonwoodheights.utah.gov/city-services/building/codes-and-standards\" rel=\"noopener\">city codes and standards</a>).", "What that means for you: if you're switching to a heavier roofing material, such as tile or a second layer, ask the roofer whether the framing needs to be checked first."], "sources": [{"name": "Cottonwood Heights: Codes and Standards", "url": "https://www.cottonwoodheights.utah.gov/city-services/building/codes-and-standards"}, {"name": "Cottonwood Heights: Building Permits", "url": "https://www.cottonwoodheights.utah.gov/city-services/building-permits"}, {"name": "Herriman: Building FAQ (state license rule)", "url": "https://www.herriman.gov/building-faqs"}, {"name": "Utah Division of Professional Licensing: license lookup", "url": "https://secure.utah.gov/llv/search/index.html"}]};
 
-const phone = "(801) 514-7004";
-const phoneHref = "tel:+18015147004";
 
 const localServiceSchema = {
   "@context": "https://schema.org",
@@ -26,8 +24,7 @@ const localServiceSchema = {
   "provider": {
     "@type": "HomeAndConstructionBusiness",
     "name": "Sandy Roofing Pros",
-    "url": "https://sandyroofingpros.com",
-    "telephone": "+18015147004"
+    "url": "https://sandyroofingpros.com"
   },
   "serviceType": ["Emergency Roof Repair", "Storm Damage Repair", "Hail Damage Repair", "Roof Inspection", "Insurance Claim Assistance"]
 };
@@ -58,11 +55,10 @@ const breadcrumbSchema = {
       <span class="area-badge">📍 Serving Cottonwood Heights, UT — 84093 &amp; 84121</span>
       <h1>Roof Repair in Cottonwood Heights, UT — Emergency Service &amp; Storm Damage</h1>
       <p>
-        Roof leak or storm damage in Cottonwood Heights? Start with the checklist below. Then call or send a request, and we'll connect you with an independent local roofer.
+        Roof leak or storm damage in Cottonwood Heights? Start with the checklist below. Then send a request, and we'll connect you with an independent local roofer.
       </p>
       <div class="hero__ctas">
-        <a href={phoneHref} class="btn btn--primary btn--lg">📞 Call Now for a Free Estimate</a>
-        <a href="#get-estimate" class="btn btn--outline btn--lg">Request Help Online</a>
+        <a href="#get-estimate" class="btn btn--primary btn--lg">Get a Free Estimate</a>
       </div>
     </div>
   </section>
@@ -131,7 +127,7 @@ const breadcrumbSchema = {
           <div class="why-item__icon">🚨</div>
           <div class="why-item__text">
             <h3>Emergency Leak Repair</h3>
-            <p>Active leak in your Cottonwood Heights home? Call and we'll connect you with a local roofer who can help stop the water and check the damage.</p>
+            <p>Active leak in your Cottonwood Heights home? Send a request and we'll connect you with a local roofer who can help stop the water and check the damage.</p>
           </div>
         </li>
         <li class="why-item">
@@ -199,10 +195,10 @@ const breadcrumbSchema = {
   <!-- CTA Strip -->
   <section class="cta-strip">
     <div class="container">
-      <h2>Cottonwood Heights Roof Emergency? Call Now.</h2>
+      <h2>Cottonwood Heights Roof Emergency? Request Help Online.</h2>
       <p>Free estimates throughout Cottonwood Heights, Canyon Rim, and surrounding Salt Lake County neighborhoods.</p>
       <div class="cta-strip__actions">
-        <a href={phoneHref} class="btn btn--accent btn--lg">📞 {phone}</a>
+        <a href="#get-estimate" class="btn btn--accent btn--lg">Get a Free Estimate</a>
       </div>
     </div>
   </section>

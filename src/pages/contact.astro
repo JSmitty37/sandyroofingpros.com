@@ -2,13 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LeadForm from '../components/LeadForm.astro';
 
-const phone = "(801) 514-7004";
-const phoneHref = "tel:+18015147004";
 ---
 
 <BaseLayout
   title="Contact Sandy Roofing Pros | Free Roof Estimate — Sandy, UT"
-  description="Contact Sandy Roofing Pros for emergency roof leak repair or storm damage help in Sandy, Utah and Salt Lake County. Call now or fill out our free estimate form."
+  description="Contact Sandy Roofing Pros for emergency roof leak repair or storm damage help in Sandy, Utah and Salt Lake County. Fill out our free estimate form."
   canonicalUrl="/contact"
 >
 
@@ -30,15 +28,11 @@ const phoneHref = "tel:+18015147004";
 
         <!-- Left: Contact Info -->
         <div class="contact-info">
-          <h2>Call First. Form Second.</h2>
+          <h2>Tell Us What's Happening</h2>
           <p>
-            If water is coming in right now, call the number below and we'll try to
-            connect you with a local roofer. If it's not an emergency, the form works fine.
+            Fill out the form and we'll try to connect you with a local roofer who serves
+            your area. If water is coming in right now, say so in the form.
           </p>
-
-          <a href={phoneHref} class="contact-info__phone" aria-label="Call Sandy Roofing Pros">
-            📞 {phone}
-          </a>
 
           <p>
             <strong>Free Estimates</strong> — it costs nothing to ask, and you're never
@@ -46,9 +40,9 @@ const phoneHref = "tel:+18015147004";
           </p>
 
           <div style="margin-top:1.5rem;">
-            <h3 style="margin-bottom:0.5rem;">What Happens When You Call</h3>
+            <h3 style="margin-bottom:0.5rem;">What Happens After You Send the Form</h3>
             <ol style="padding-left:1.25rem; color:#64748B; font-size:0.95rem; line-height:2;">
-              <li>Tell us what's happening and where you are</li>
+              <li>You tell us what's happening and where you are</li>
               <li>We try to connect you with a roofer who serves your area</li>
               <li>If they can take the job, they tell you when they can come out</li>
               <li>You get a written estimate before anything starts</li>
@@ -56,8 +50,8 @@ const phoneHref = "tel:+18015147004";
           </div>
 
           <div class="contact-info__note">
-            <strong>Not an emergency?</strong> No problem. Use the form to describe
-            your situation, and we'll work on connecting you with a local roofer.
+            <strong>Active leak?</strong> Put that at the top of your message so it
+            gets handled first.
           </div>
 
           <div style="margin-top:2rem;">
@@ -86,11 +80,11 @@ const phoneHref = "tel:+18015147004";
   <!-- Emergency CTA -->
   <section class="cta-strip">
     <div class="container">
-      <h2>Water Coming In? Don't Google It. Call.</h2>
+      <h2>Water Coming In? Request Help Online.</h2>
       <p>We connect homeowners with local roofers throughout Salt Lake County.</p>
       <div class="cta-strip__actions">
-        <a href={phoneHref} class="btn btn--accent btn--lg">
-          📞 Call {phone}
+        <a href="#contact-form-wrapper" class="btn btn--accent btn--lg">
+          Get a Free Estimate
         </a>
       </div>
     </div>

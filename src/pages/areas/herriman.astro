@@ -5,8 +5,6 @@ import LocalRules from '../../components/LocalRules.astro';
 
 const localRules = {"city": "Herriman", "heading": "Herriman's Re-Roof Inspections", "intro": "Herriman spells out what a full re-roof involves, step by step.", "items": ["Adding one layer of shingles doesn't need a permit, and no more than two layers are allowed (<a href=\"https://www.herriman.gov/reroofs\" rel=\"noopener\">Herriman re-roofs</a>).", "A tear-off down to the wood sheathing needs a permit and usually two inspections: a mid-roof inspection after the old shingles are off and the flashing and ice and water shield are in place, and a final inspection when the job is done (<a href=\"https://www.herriman.gov/reroofs\" rel=\"noopener\">Herriman re-roofs</a>).", "Herriman asks for inspection requests by phone before 4:00 p.m. at 801-446-5327 (<a href=\"https://www.herriman.gov/reroofs\" rel=\"noopener\">Herriman re-roofs</a>). Ask your roofer who will schedule them."], "sources": [{"name": "Herriman: Re-Roofs", "url": "https://www.herriman.gov/reroofs"}, {"name": "Herriman: Building FAQ", "url": "https://www.herriman.gov/building-faqs"}, {"name": "Utah Division of Professional Licensing: license lookup", "url": "https://secure.utah.gov/llv/search/index.html"}]};
 
-const phone = "(801) 514-7004";
-const phoneHref = "tel:+18015147004";
 
 const localServiceSchema = {
   "@context": "https://schema.org",
@@ -26,8 +24,7 @@ const localServiceSchema = {
   "provider": {
     "@type": "HomeAndConstructionBusiness",
     "name": "Sandy Roofing Pros",
-    "url": "https://sandyroofingpros.com",
-    "telephone": "+18015147004"
+    "url": "https://sandyroofingpros.com"
   },
   "serviceType": ["Emergency Roof Repair", "Storm Damage Repair", "Hail Damage Repair", "Roof Inspection", "Insurance Claim Assistance"]
 };
@@ -58,11 +55,10 @@ const breadcrumbSchema = {
       <span class="area-badge">📍 Serving Herriman, UT — 84096</span>
       <h1>Roof Repair in Herriman, UT — Emergency Service &amp; Storm Damage</h1>
       <p>
-        Herriman homeowners: if a storm or leak just hit, start with the steps below. Then call or send a request, and we'll connect you with an independent local roofer.
+        Herriman homeowners: if a storm or leak just hit, start with the steps below. Then send a request, and we'll connect you with an independent local roofer.
       </p>
       <div class="hero__ctas">
-        <a href={phoneHref} class="btn btn--primary btn--lg">📞 Call Now for a Free Estimate</a>
-        <a href="#get-estimate" class="btn btn--outline btn--lg">Request Help Online</a>
+        <a href="#get-estimate" class="btn btn--primary btn--lg">Get a Free Estimate</a>
       </div>
     </div>
   </section>
@@ -131,7 +127,7 @@ const breadcrumbSchema = {
           <div class="why-item__icon">🚨</div>
           <div class="why-item__text">
             <h3>Emergency Leak Repair</h3>
-            <p>Active leak anywhere in Herriman? Call and we'll connect you with a local roofer who can stop the damage and assess the cause.</p>
+            <p>Active leak anywhere in Herriman? Send a request and we'll connect you with a local roofer who can stop the damage and assess the cause.</p>
           </div>
         </li>
         <li class="why-item">
@@ -193,10 +189,10 @@ const breadcrumbSchema = {
   <!-- CTA Strip -->
   <section class="cta-strip">
     <div class="container">
-      <h2>Herriman Roof Emergency? Call Now.</h2>
+      <h2>Herriman Roof Emergency? Request Help Online.</h2>
       <p>Free estimates throughout Herriman (84096) and all of southwest Salt Lake County.</p>
       <div class="cta-strip__actions">
-        <a href={phoneHref} class="btn btn--accent btn--lg">📞 {phone}</a>
+        <a href="#get-estimate" class="btn btn--accent btn--lg">Get a Free Estimate</a>
       </div>
     </div>
   </section>

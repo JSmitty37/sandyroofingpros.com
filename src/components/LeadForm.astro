@@ -20,8 +20,7 @@ const {
   <div data-fs-success class="fs-success">
     <p>
       ✅ <strong>Thank you — we received your request!</strong><br />
-      We'll connect you with an independent local roofer. If this is an active
-      leak, please also call <a href="tel:+18015147004">(801) 514-7004</a>.
+      We'll work on connecting you with an independent local roofer.
     </p>
   </div>
 
@@ -234,7 +233,7 @@ const {
           throw new Error(json.error || 'Submission failed. Please try again.');
         }
       } catch (err) {
-        errorEl.textContent   = err.message || 'Something went wrong. Please call (801) 514-7004.';
+        errorEl.textContent   = err.message || 'Something went wrong. Please check your details and try again.';
         errorEl.style.display = 'block';
         submitBtn.disabled    = false;
         submitBtn.textContent = 'Request a Free Estimate';

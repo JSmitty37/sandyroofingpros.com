@@ -5,8 +5,6 @@ import LocalRules from '../../components/LocalRules.astro';
 
 const localRules = {"city": "Midvale", "heading": "Midvale's Permit and Inspection Rules", "intro": "Midvale lists re-roofs by name among the jobs that need a permit.", "items": ["Midvale says re-roofs, siding, and window replacement all need a building permit and building inspections. The exceptions it lists are small detached buildings and cosmetic work like paint, carpet, and tile (<a href=\"https://www.midvale.utah.gov/government/departments/community_development/building___safety.php\" rel=\"noopener\">Midvale Building & Safety</a>).", "Midvale does building inspections between 8:00 a.m. and 3:00 p.m., and asks for requests at least 24 hours ahead (<a href=\"https://www.midvale.utah.gov/government/departments/community_development/building___safety.php\" rel=\"noopener\">Midvale Building & Safety</a>).", "What that means for you: ask your roofer to build inspection timing into the schedule, so the job isn't left half-done waiting."], "sources": [{"name": "Midvale City: Building & Safety", "url": "https://www.midvale.utah.gov/government/departments/community_development/building___safety.php"}, {"name": "Herriman: Building FAQ (state license rule)", "url": "https://www.herriman.gov/building-faqs"}, {"name": "Utah Division of Professional Licensing: license lookup", "url": "https://secure.utah.gov/llv/search/index.html"}]};
 
-const phone = "(801) 514-7004";
-const phoneHref = "tel:+18015147004";
 
 const localServiceSchema = {
   "@context": "https://schema.org",
@@ -26,8 +24,7 @@ const localServiceSchema = {
   "provider": {
     "@type": "HomeAndConstructionBusiness",
     "name": "Sandy Roofing Pros",
-    "url": "https://sandyroofingpros.com",
-    "telephone": "+18015147004"
+    "url": "https://sandyroofingpros.com"
   },
   "serviceType": ["Emergency Roof Repair", "Storm Damage Repair", "Hail Damage Repair", "Roof Inspection"]
 };
@@ -58,11 +55,10 @@ const breadcrumbSchema = {
       <span class="area-badge">📍 Serving Midvale, UT — 84047</span>
       <h1>Roof Repair in Midvale, UT — Emergency Service &amp; Storm Damage</h1>
       <p>
-        Leak or storm damage at your Midvale home? Start with the checklist below. Then call or send a request, and we'll connect you with an independent local roofer.
+        Leak or storm damage at your Midvale home? Start with the checklist below. Then send a request, and we'll connect you with an independent local roofer.
       </p>
       <div class="hero__ctas">
-        <a href={phoneHref} class="btn btn--primary btn--lg">📞 Call Now for a Free Estimate</a>
-        <a href="#get-estimate" class="btn btn--outline btn--lg">Request Help Online</a>
+        <a href="#get-estimate" class="btn btn--primary btn--lg">Get a Free Estimate</a>
       </div>
     </div>
   </section>
@@ -131,7 +127,7 @@ const breadcrumbSchema = {
           <div class="why-item__icon">🚨</div>
           <div class="why-item__text">
             <h3>Emergency Leak Repair</h3>
-            <p>Active leak in your Midvale home? Call and we'll connect you with a local roofer who can stop the damage and protect your home's interior.</p>
+            <p>Active leak in your Midvale home? Send a request and we'll connect you with a local roofer who can stop the damage and protect your home's interior.</p>
           </div>
         </li>
         <li class="why-item">
@@ -178,10 +174,10 @@ const breadcrumbSchema = {
   <!-- CTA Strip -->
   <section class="cta-strip">
     <div class="container">
-      <h2>Midvale Roof Emergency? Call Now.</h2>
+      <h2>Midvale Roof Emergency? Request Help Online.</h2>
       <p>Free estimates throughout Midvale and Salt Lake County.</p>
       <div class="cta-strip__actions">
-        <a href={phoneHref} class="btn btn--accent btn--lg">📞 {phone}</a>
+        <a href="#get-estimate" class="btn btn--accent btn--lg">Get a Free Estimate</a>
       </div>
     </div>
   </section>

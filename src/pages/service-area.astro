@@ -2,8 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LeadForm from '../components/LeadForm.astro';
 
-const phone = "(801) 514-7004";
-const phoneHref = "tel:+18015147004";
 
 const cities = [
   {
@@ -262,15 +260,12 @@ const moreSources = [
     <div class="container">
       <h2>In Salt Lake County? We Can Connect You With a Roofer.</h2>
       <p>
-        Call now or fill out the form below. Free estimate, no obligation.
+        Fill out the form below. Free estimate, no obligation.
         We'll connect you with an independent local roofer.
       </p>
       <div class="cta-strip__actions">
-        <a href={phoneHref} class="btn btn--accent btn--lg">
-          📞 {phone}
-        </a>
-        <a href="#contact-form" class="btn btn--outline btn--lg">
-          Submit a Request
+        <a href="#contact-form" class="btn btn--accent btn--lg">
+          Get a Free Estimate
         </a>
       </div>
     </div>
