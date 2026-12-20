@@ -203,18 +203,8 @@ p:last-child { margin-bottom: 0; }
   flex-shrink: 0;
 }
 
-.header-phone {
-  color: var(--color-accent);
-  font-weight: 700;
-  font-size: 1rem;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.header-phone:hover { color: #FCD34D; text-decoration: none; }
-
 @media (max-width: 768px) {
   .header-nav { display: none; }
-  .header-phone { font-size: 0.9rem; }
   .btn--header { padding: 0.6rem 1rem; font-size: 0.85rem; }
 }
 
@@ -756,16 +746,6 @@ p:last-child { margin-bottom: 0; }
   .contact-split { grid-template-columns: 1fr; }
 }
 
-.contact-info__phone {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: var(--color-primary);
-  display: block;
-  margin: 1rem 0;
-  text-decoration: none;
-}
-.contact-info__phone:hover { color: var(--color-primary-dark); text-decoration: none; }
-
 .contact-info__note {
   font-size: 0.9rem;
   color: var(--color-text-muted);
@@ -808,13 +788,10 @@ p:last-child { margin-bottom: 0; }
   margin-bottom: 1rem;
 }
 
-.footer-phone {
-  color: var(--color-accent);
-  font-weight: 700;
-  font-size: 1rem;
-  text-decoration: none;
+.footer-cta {
+  display: inline-block;
+  margin-top: 0.25rem;
 }
-.footer-phone:hover { color: #FCD34D; text-decoration: none; }
 
 .footer-col h4 {
   color: #fff;
