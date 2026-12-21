@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import LocalRules from '../../components/LocalRules.astro';
+import ServiceFaq from '../../components/ServiceFaq.astro';
+
+const UID = 'https://insurance.utah.gov/consumers/disaster-preparedness/';
+const SANDY = 'https://sandy.utah.gov/building-permits';
+const DOPL = 'https://secure.utah.gov/llv/search/index.html';
+const link = (url: string, text: string) => `<a href="${url}" rel="noopener">${text}</a>`;
+
+const rules = {
+  city: 'Sandy',
+  heading: 'Rules and Tips That Apply to a Leak Repair',
+  intro: 'Here is what official Utah and Sandy City sources say. Rules change, so check before work starts.',
+  items: [
+    `After damage, the Utah Insurance Department says to make temporary repairs or have a qualified pro do it. Take photos, and keep your receipts (${link(UID, 'Utah Insurance Department')}).`,
+    `The same page says to get a written estimate before repairs begin, and not to pay the full amount up front (${link(UID, 'Utah Insurance Department')}).`,
+    `Sandy City says a building permit is required for all construction in the city. It lists "Reroof" as a residential permit type (${link(SANDY, 'Sandy City building permits')}). Ask the roofer or the city whether your repair needs one.`,
+    `Check that the roofer has an active Utah license with the state's ${link(DOPL, 'license lookup')}.`,
+  ],
+  sources: [
+    { name: 'Utah Insurance Department: Disaster Preparedness', url: UID },
+    { name: 'Sandy City: Building Permits', url: SANDY },
+    { name: 'Utah Division of Professional Licensing: license lookup', url: DOPL },
+  ],
+};
+
+const faqs = [
+  {
+    q: 'What should I do first when my roof is leaking?',
+    a: `Put a bucket under the drip and move things out of the way. Take photos of the damage. The Utah Insurance Department says to make temporary repairs or have a qualified pro do it, and to keep your receipts (${link(UID, 'Utah Insurance Department')}).`,
+  },
+  {
+    q: 'Will a roofer cover the hole until it can be fixed?',
+    a: 'Many roofers offer a temporary cover, such as a tarp, until a full repair can be done. Ask whether it is part of the written estimate before work starts.',
+  },
+  {
+    q: 'Do I need a permit to fix a roof leak in Sandy?',
+    a: `It depends on the job. Sandy City says a building permit is required for all construction, and it lists "Reroof" as a residential permit type (${link(SANDY, 'Sandy City building permits')}). Ask the roofer or the city before work starts.`,
+  },
+  {
+    q: 'Should I pay the whole bill before the work is done?',
+    a: `No. The Utah Insurance Department says to get a written estimate before repairs begin and not to pay the full amount up front (${link(UID, 'Utah Insurance Department')}).`,
+  },
+  {
+    q: 'How do I check a roofer’s license?',
+    a: `Use the state's free ${link(DOPL, 'license lookup')}. Ask the roofer for their license number and check it yourself.`,
+  },
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Emergency Roof Leak Repair in Sandy, UT",
+  "serviceType": "Roofing contractor matching",
+  "description": "Help finding an independent local roofer for an active roof leak in Sandy and Salt Lake County, Utah. Free estimates.",
+  "areaServed": { "@type": "City", "name": "Sandy", "sameAs": "https://en.wikipedia.org/wiki/Sandy,_Utah" },
+  "provider": { "@type": "HomeAndConstructionBusiness", "name": "Sandy Roofing Pros", "url": "https://sandyroofingpros.com" }
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sandyroofingpros.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://sandyroofingpros.com/services/" },
+    { "@type": "ListItem", "position": 3, "name": "Emergency Roof Leak Repair", "item": "https://sandyroofingpros.com/services/emergency-roof-leak-repair/" }
+  ]
+};
+---
+
+<BaseLayout
+  title="Emergency Roof Leak Repair in Sandy, UT | Free Quotes"
+  description="Roof leaking in Sandy, Utah? See what to do first, how temporary repairs work, and get matched with an independent local roofer for a free estimate."
+  canonicalUrl="/services/emergency-roof-leak-repair"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Emergency Roof Leak Repair in Sandy, UT</h1>
+      <p>
+        Water coming through the ceiling? Start with the steps below. Then send a request,
+        and we'll work on connecting you with an independent local roofer.
+      </p>
+      <div class="hero__ctas" style="justify-content:center; margin-top:1.5rem;">
+        <a href="#leak-form-wrapper" class="btn btn--primary btn--lg">Request Help Online</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section">
+    <div class="service-section__photo">
+      <img
+        src="/images/service-leak.jpg"
+        alt="Water stain from a roof leak on a ceiling"
+        width="1200"
+        height="320"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="container">
+      <div class="service-section__inner">
+        <div>
+          <h2>What to Do While You Wait</h2>
+          <ul class="service-bullets">
+            <li>Put a bucket or towels under the drip.</li>
+            <li>Move furniture, rugs, and electronics away from the wet spot.</li>
+            <li>Take photos of the ceiling, the wall, and anything that got wet.</li>
+            <li>Stay off a wet or icy roof. Leave the roof to a pro.</li>
+            <li>Call your insurance company if you plan to file a claim.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>What a Roofer Usually Does</h2>
+          <p>
+            A roofer looks for where the water is getting in. That spot is often not right
+            above the stain, because water can run along the roof deck first.
+          </p>
+          <p>
+            If the weather or the schedule rules out a full fix right away, many roofers put
+            on a temporary cover, such as a tarp. Then they come back for the real repair.
+            Ask for a written estimate that spells out both steps.
+          </p>
+          <p>
+            Hail or wind behind the leak? See <a href="/services/storm-hail-damage-roof-repair/">storm and hail damage roof repair</a>.
+            Want to catch problems before the next storm? See <a href="/services/roof-inspection/">roof inspections</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <LocalRules {...rules} />
+
+  <ServiceFaq heading="Roof Leak Questions From Sandy Homeowners" faqs={faqs} />
+
+  <section class="section section--alt" id="contact-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__eyebrow">Free Estimate</span>
+        <h2>Tell Us About the Leak</h2>
+        <p>
+          Other services: <a href="/services/">all roofing services</a> ·
+          <a href="/insurance-claims/">insurance claims help</a> ·
+          <a href="/blog/emergency-roof-leak-repair-sandy-utah/">roof leak guide</a>
+        </p>
+      </div>
+      <LeadForm
+        title="Request Help With a Roof Leak"
+        subtitle="We'll work on connecting you with an independent local roofer. It's free to ask."
+        elementId="leak-form"
+      />
+    </div>
+  </section>
+</BaseLayout>
