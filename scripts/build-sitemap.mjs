@@ -35,7 +35,7 @@ function gitDate(file) {
 
 function priority(route) {
   if (route === '') return '1.0';
-  if (route.startsWith('areas/') || ['services', 'insurance-claims', 'contact'].includes(route)) return '0.8';
+  if (route.startsWith('areas/') || route.startsWith('services/') || ['services', 'insurance-claims', 'contact'].includes(route)) return '0.8';
   if (route.startsWith('blog/')) return '0.7';
   return '0.6';
 }

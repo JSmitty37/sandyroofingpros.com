@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+
+---
+
+<BaseLayout
+  title="Roof Repair Services in Sandy, UT | Sandy Roofing Pros"
+  description="Roof leak repair, storm damage repair, and roof inspections in Sandy and Salt Lake County, Utah. We connect you with independent local roofers."
+  canonicalUrl="/services"
+>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Roofing Services — Sandy &amp; Salt Lake County, UT</h1>
+      <p>
+        Active leak, storm damage, or a roof no one has checked in years? Pick the page that
+        fits, then send a request. We'll work on connecting you with an independent local roofer.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SERVICE HUB: one card per service page ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__eyebrow">Pick What You Need</span>
+        <h2>Three Ways We Can Help</h2>
+        <p>Each page explains the problem, links the official Utah and Sandy sources, and answers common questions.</p>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-card__img">
+            <img src="/images/service-leak.jpg" alt="Water stain from a roof leak on a ceiling" width="480" height="190" loading="lazy" decoding="async" />
+          </div>
+          <div class="service-card__body">
+            <h3>Emergency Roof Leak Repair</h3>
+            <p>
+              Water coming through the ceiling? See what to do while you wait, how temporary
+              covers work, and what to ask before you pay.
+            </p>
+            <a href="/services/emergency-roof-leak-repair/" class="btn btn--primary">Roof Leak Repair</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card__img">
+            <img src="/images/service-storm.jpg" alt="Storm and hail damage on residential roof shingles" width="480" height="190" loading="lazy" decoding="async" />
+          </div>
+          <div class="service-card__body">
+            <h3>Storm and Hail Damage Roof Repair</h3>
+            <p>
+              Hail or wind went through? Learn the signs of damage, how a claim works, and
+              how to spot a storm-chaser deal.
+            </p>
+            <a href="/services/storm-hail-damage-roof-repair/" class="btn btn--primary">Storm Damage Repair</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card__img">
+            <img src="/images/service-inspection.jpg" alt="Roofer inspecting shingles on a home" width="480" height="190" loading="lazy" decoding="async" />
+          </div>
+          <div class="service-card__body">
+            <h3>Roof Inspections</h3>
+            <p>
+              Not sure what shape your roof is in? See when to get it checked, what a roofer
+              looks at, and what permits a new roof may need.
+            </p>
+            <a href="/services/roof-inspection/" class="btn btn--primary">Roof Inspections</a>
+          </div>
+        </div>
+
+      </div>
+      <p style="text-align:center; margin-top:2rem; color:#64748B;">
+        Filing a claim? See <a href="/insurance-claims/">insurance claims help</a>.
+        Have a question? Try the <a href="/faq/">roofing FAQ</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Lead Form -->
+  <section class="section section--alt" id="contact-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__eyebrow">Free Estimate</span>
+        <h2>Tell Us About Your Roof</h2>
+      </div>
+      <LeadForm
+        title="Request a Free Estimate"
+        subtitle="We'll connect you with an independent local roofer in Salt Lake County."
+      />
+    </div>
+  </section>
+
+</BaseLayout>

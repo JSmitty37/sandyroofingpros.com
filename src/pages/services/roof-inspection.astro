@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import LocalRules from '../../components/LocalRules.astro';
+import ServiceFaq from '../../components/ServiceFaq.astro';
+
+const WRCC = 'https://wrcc-archive.dri.edu/Climate/narrative_ut.php';
+const SANDY = 'https://sandy.utah.gov/building-permits';
+const HERRIMAN = 'https://www.herriman.gov/reroofs';
+const DOPL = 'https://secure.utah.gov/llv/search/index.html';
+const link = (url: string, text: string) => `<a href="${url}" rel="noopener">${text}</a>`;
+
+const rules = {
+  city: 'Sandy',
+  heading: 'Facts to Know Before an Inspection',
+  intro: 'An inspection often leads to a repair or a new roof. Here is what official sources say about weather and permits.',
+  items: [
+    `The Western Regional Climate Center says towns at the base of Utah's mountains get more snow than many parts of the U.S. It also says a deep snow cover seldom stays on the ground long (${link(WRCC, 'Western Regional Climate Center')}).`,
+    `Sandy City says a building permit is required for all construction in the city. It lists "Reroof" as a residential permit type (${link(SANDY, 'Sandy City building permits')}).`,
+    `Rules differ by city. Herriman, for example, says adding a layer of shingles doesn't need a permit and allows at most two layers. A tear-off down to the wood sheathing needs a permit and inspections (${link(HERRIMAN, 'Herriman re-roofs')}).`,
+    `Check that the roofer has an active Utah license with the state's ${link(DOPL, 'license lookup')}.`,
+  ],
+  sources: [
+    { name: 'Western Regional Climate Center: Climate of Utah', url: WRCC },
+    { name: 'Sandy City: Building Permits', url: SANDY },
+    { name: 'Herriman City: Re-Roofs', url: HERRIMAN },
+    { name: 'Utah Division of Professional Licensing: license lookup', url: DOPL },
+  ],
+};
+
+const faqs = [
+  {
+    q: 'When should I get my roof inspected?',
+    a: 'Good times are after a hail or windstorm, before you buy or sell a home, and before winter. An older roof that no one has checked in years is worth a look too.',
+  },
+  {
+    q: 'What does a roofer check?',
+    a: 'Most look at the shingles, flashing, valleys, vents, and gutters. Many also check the attic for water stains and airflow. Ask for photos so you can see what they saw.',
+  },
+  {
+    q: 'Does a new roof need a permit in Sandy?',
+    a: `Plan on it. Sandy City says a building permit is required for all construction, and it lists "Reroof" as a residential permit type (${link(SANDY, 'Sandy City building permits')}). Ask the roofer who will pull the permit.`,
+  },
+  {
+    q: 'Can new shingles go over the old ones?',
+    a: `It depends on the city and the roof. Herriman, for example, allows at most two layers and says a tear-off needs a permit (${link(HERRIMAN, 'Herriman re-roofs')}). In Sandy, ask the city's building division before you decide.`,
+  },
+  {
+    q: 'How do I check a roofer’s license?',
+    a: `Use the state's free ${link(DOPL, 'license lookup')}. Ask the roofer for their license number and check it yourself.`,
+  },
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Roof Inspection in Sandy, UT",
+  "serviceType": "Roofing contractor matching",
+  "description": "Help finding an independent local roofer for a roof inspection in Sandy and Salt Lake County, Utah. Free estimates.",
+  "areaServed": { "@type": "City", "name": "Sandy", "sameAs": "https://en.wikipedia.org/wiki/Sandy,_Utah" },
+  "provider": { "@type": "HomeAndConstructionBusiness", "name": "Sandy Roofing Pros", "url": "https://sandyroofingpros.com" }
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sandyroofingpros.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://sandyroofingpros.com/services/" },
+    { "@type": "ListItem", "position": 3, "name": "Roof Inspections", "item": "https://sandyroofingpros.com/services/roof-inspection/" }
+  ]
+};
+---
+
+<BaseLayout
+  title="Roof Inspections in Sandy, UT | Free Quotes"
+  description="Get a roof inspection in Sandy, Utah after a storm, before winter, or before you buy. See what a roofer checks and get matched with a local roofer."
+  canonicalUrl="/services/roof-inspection"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Roof Inspections in Sandy, UT</h1>
+      <p>
+        A small problem found early is easier to fix than a leak. Here's when to get a
+        roof checked and what a roofer looks at. We'll work on connecting you with an
+        independent local roofer.
+      </p>
+      <div class="hero__ctas" style="justify-content:center; margin-top:1.5rem;">
+        <a href="#inspection-form-wrapper" class="btn btn--primary btn--lg">Request a Roof Inspection</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section">
+    <div class="service-section__photo">
+      <img
+        src="/images/service-inspection.jpg"
+        alt="Roofer inspecting shingles on a home"
+        width="1200"
+        height="320"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="container">
+      <div class="service-section__inner">
+        <div>
+          <h2>Good Times to Get One</h2>
+          <ul class="service-bullets">
+            <li>After a hail or windstorm, even if nothing looks wrong</li>
+            <li>Before you buy or sell a home</li>
+            <li>Before winter, so small gaps get fixed before the snow</li>
+            <li>When you see shingle granules piling up in the gutters</li>
+            <li>When the roof is older and no one has checked it in years</li>
+          </ul>
+        </div>
+        <div>
+          <h2>What a Roofer Looks At</h2>
+          <ul class="service-bullets">
+            <li>Shingles, flashing, valleys, and vents</li>
+            <li>Gutters and downspouts</li>
+            <li>The attic, for water stains and airflow</li>
+          </ul>
+          <p>
+            Ask for photos and a written summary. If the roofer suggests a repair or a new
+            roof, ask for a written estimate before any work starts.
+          </p>
+          <p>
+            Found storm damage? See <a href="/services/storm-hail-damage-roof-repair/">storm and hail damage roof repair</a>.
+            Already leaking? See <a href="/services/emergency-roof-leak-repair/">emergency roof leak repair</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <LocalRules {...rules} />
+
+  <ServiceFaq heading="Roof Inspection Questions From Sandy Homeowners" faqs={faqs} />
+
+  <section class="section section--alt" id="contact-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__eyebrow">Free Estimate</span>
+        <h2>Request a Roof Inspection</h2>
+        <p>
+          More reading: <a href="/services/">all roofing services</a> ·
+          <a href="/blog/roof-repair-cost-utah/">roof repair costs in Utah</a> ·
+          <a href="/faq/">roofing FAQ</a>
+        </p>
+      </div>
+      <LeadForm
+        title="Request a Roof Inspection"
+        subtitle="We'll work on connecting you with an independent local roofer. It's free to ask."
+        elementId="inspection-form"
+      />
+    </div>
+  </section>
+</BaseLayout>

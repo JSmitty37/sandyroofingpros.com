@@ -1,0 +1,41 @@
+---
+// Homeowner FAQ for a service page, mirrored in FAQPage JSON-LD.
+// Answers may hold inline source links (HTML). The schema gets the same answer as plain text.
+interface Faq { q: string; a: string; }
+interface Props { heading: string; faqs: Faq[]; }
+const { heading, faqs } = Astro.props;
+
+const plain = (html: string) =>
+  html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(({ q, a }) => ({
+    "@type": "Question",
+    "name": q,
+    "acceptedAnswer": { "@type": "Answer", "text": plain(a) },
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-heading__eyebrow">FAQ</span>
+      <h2>{heading}</h2>
+    </div>
+    <div class="faq-accordion">
+      {faqs.map(({ q, a }) => (
+        <details class="faq-item">
+          <summary class="faq-question">{q}</summary>
+          <div class="faq-answer">
+            <p set:html={a} />
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

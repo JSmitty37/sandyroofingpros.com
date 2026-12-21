@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import LocalRules from '../../components/LocalRules.astro';
+import ServiceFaq from '../../components/ServiceFaq.astro';
+
+const WRCC = 'https://wrcc-archive.dri.edu/Climate/narrative_ut.php';
+const NWS = 'https://www.weather.gov/slc/spotter';
+const UID = 'https://insurance.utah.gov/consumers/disaster-preparedness/';
+const SCAM = 'https://insurance.utah.gov/roofing-scams-hail-yes';
+const DOPL = 'https://secure.utah.gov/llv/search/index.html';
+const link = (url: string, text: string) => `<a href="${url}" rel="noopener">${text}</a>`;
+
+const rules = {
+  city: 'Utah',
+  heading: 'Storm Facts and Claim Tips From Official Sources',
+  intro: 'Weather facts come from federal and regional climate offices. Claim and scam tips come from the Utah Insurance Department.',
+  items: [
+    `The National Weather Service office in Salt Lake City lists high winds, snow, blizzards, and hail among the significant weather events in Utah (${link(NWS, 'NWS Salt Lake City')}).`,
+    `The Western Regional Climate Center says Utah hailstorms happen in spring and summer, and the hail is usually small (${link(WRCC, 'Western Regional Climate Center')}).`,
+    `After damage, the Utah Insurance Department says to report the claim to your insurer. The insurer sends an adjuster at no cost to you. Don't sign a repair contract before the adjuster looks at the damage (${link(UID, 'Utah Insurance Department')}).`,
+    `The department warns that offering to waive deductibles may be illegal, and that a demand for a high up-front deposit is a warning sign of fraud (${link(SCAM, 'Roofing Scams? “Hail” Yes!')}).`,
+    `Check that the roofer has an active Utah license with the state's ${link(DOPL, 'license lookup')}.`,
+  ],
+  sources: [
+    { name: 'National Weather Service Salt Lake City: Weather Spotter Program', url: NWS },
+    { name: 'Western Regional Climate Center: Climate of Utah', url: WRCC },
+    { name: 'Utah Insurance Department: Disaster Preparedness', url: UID },
+    { name: 'Utah Insurance Department: Roofing Scams? “Hail” Yes!', url: SCAM },
+    { name: 'Utah Division of Professional Licensing: license lookup', url: DOPL },
+  ],
+};
+
+const faqs = [
+  {
+    q: 'How common is hail in the Salt Lake Valley?',
+    a: `Hail does happen here. The Western Regional Climate Center says Utah hailstorms come in spring and summer, and the hail is usually small (${link(WRCC, 'Western Regional Climate Center')}). Wind and snow can also damage a roof (${link(NWS, 'NWS Salt Lake City')}).`,
+  },
+  {
+    q: 'Can I tell if hail damaged my roof from the ground?',
+    a: 'Often not. Bruised shingles and loose granules are hard to see from the yard. Look for dents in gutters, vents, or a metal mailbox, then have a roofer check the roof itself.',
+  },
+  {
+    q: 'Should I call my insurance company or a roofer first?',
+    a: `Either is fine. The Utah Insurance Department says to report the claim to your insurer, which sends an adjuster at no cost to you. It also says not to sign a repair contract before the adjuster looks at the damage (${link(UID, 'Utah Insurance Department')}).`,
+  },
+  {
+    q: 'A roofer offered to cover my deductible. Is that OK?',
+    a: `Be careful. The Utah Insurance Department warns that offering to waive deductibles may be illegal (${link(SCAM, 'Utah Insurance Department')}).`,
+  },
+  {
+    q: 'How big a deposit should a roofer ask for?',
+    a: `The Utah Insurance Department says a reasonable advance payment is normal, but a demand for a high up-front deposit is a warning sign of fraud (${link(SCAM, 'Utah Insurance Department')}).`,
+  },
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Storm and Hail Damage Roof Repair in Sandy, UT",
+  "serviceType": "Roofing contractor matching",
+  "description": "Help finding an independent local roofer to check and repair hail or wind damage in Sandy and Salt Lake County, Utah. Free estimates.",
+  "areaServed": { "@type": "City", "name": "Sandy", "sameAs": "https://en.wikipedia.org/wiki/Sandy,_Utah" },
+  "provider": { "@type": "HomeAndConstructionBusiness", "name": "Sandy Roofing Pros", "url": "https://sandyroofingpros.com" }
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sandyroofingpros.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://sandyroofingpros.com/services/" },
+    { "@type": "ListItem", "position": 3, "name": "Storm and Hail Damage Roof Repair", "item": "https://sandyroofingpros.com/services/storm-hail-damage-roof-repair/" }
+  ]
+};
+---
+
+<BaseLayout
+  title="Hail & Storm Damage Roof Repair in Sandy, UT"
+  description="Hail or wind hit your roof in Sandy, Utah? Learn what to check, how claims work, and how to spot storm scams. Get matched with a local roofer."
+  canonicalUrl="/services/storm-hail-damage-roof-repair"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Storm and Hail Damage Roof Repair in Sandy, UT</h1>
+      <p>
+        A storm went through and you're not sure what it did to your roof. Here's what to
+        check, how claims work, and how to avoid a bad deal. We'll work on connecting you
+        with an independent local roofer.
+      </p>
+      <div class="hero__ctas" style="justify-content:center; margin-top:1.5rem;">
+        <a href="#storm-form-wrapper" class="btn btn--primary btn--lg">Request a Free Damage Check</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section">
+    <div class="service-section__photo">
+      <img
+        src="/images/service-storm.jpg"
+        alt="Storm and hail damage on residential roof shingles"
+        width="1200"
+        height="320"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="container">
+      <div class="service-section__inner">
+        <div>
+          <h2>Signs to Look For After a Storm</h2>
+          <ul class="service-bullets">
+            <li>Shingles that are missing, lifted, or bent back</li>
+            <li>Dents in gutters, vents, or a metal mailbox</li>
+            <li>Shingle granules piling up at the bottom of downspouts</li>
+            <li>A new water stain on a ceiling or wall</li>
+          </ul>
+          <p>
+            Hail damage is often hard to see from the ground. A roofer can check the roof
+            itself and take photos you can share with your insurer.
+          </p>
+        </div>
+        <div>
+          <h2>Before You Sign Anything</h2>
+          <ul class="service-bullets">
+            <li>Get a written estimate.</li>
+            <li>Check the roofer's Utah license.</li>
+            <li>Don't sign a repair contract before your adjuster sees the damage.</li>
+            <li>Be careful with anyone who offers to cover your deductible.</li>
+          </ul>
+          <p>
+            Already have a leak? See <a href="/services/emergency-roof-leak-repair/">emergency roof leak repair</a>.
+            Not sure there's damage? Start with a <a href="/services/roof-inspection/">roof inspection</a>.
+            For the claim itself, see our <a href="/insurance-claims/">insurance claims page</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <LocalRules {...rules} />
+
+  <ServiceFaq heading="Storm Damage Questions From Sandy Homeowners" faqs={faqs} />
+
+  <section class="section section--alt" id="contact-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__eyebrow">Free Estimate</span>
+        <h2>Tell Us What the Storm Did</h2>
+        <p>
+          More reading: <a href="/services/">all roofing services</a> ·
+          <a href="/blog/hail-damage-roof-repair-salt-lake-city/">hail damage guide</a> ·
+          <a href="/blog/how-to-spot-storm-damage/">how to spot storm damage</a>
+        </p>
+      </div>
+      <LeadForm
+        title="Request a Free Storm Damage Check"
+        subtitle="We'll work on connecting you with an independent local roofer. It's free to ask."
+        elementId="storm-form"
+      />
+    </div>
+  </section>
+</BaseLayout>
