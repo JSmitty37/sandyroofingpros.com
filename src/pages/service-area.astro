@@ -138,17 +138,17 @@ const moreSources = [
         <h2>Cities We Cover</h2>
         <p>
           We cover these cities throughout Salt Lake County. Not on the list?
-          Call anyway — we can often still find someone nearby.
+          Send a request anyway. We may still find someone nearby.
         </p>
       </div>
 
       <div class="city-grid">
         {cities.map((city) => (
           <div class="city-card">
-            <h3>{city.name}, {city.state} <span style="font-weight:400; color:#94A3B8; font-size:0.85rem;">{city.zip}</span></h3>
+            <h3>{city.name}, {city.state} <span style="font-weight:400; color:var(--color-text-muted); font-size:0.85rem;">{city.zip}</span></h3>
             <p>{city.desc}</p>
             {city.href && (
-              <a href={city.href} style="font-size:0.88rem; font-weight:600; color:var(--color-accent); text-decoration:none;">
+              <a href={city.href} style="font-size:0.88rem; font-weight:600; color:var(--color-primary); text-decoration:underline;">
                 {city.href.startsWith("#") ? `${city.name} permit notes ↓` : `${city.name} roofing details →`}
               </a>
             )}
@@ -192,7 +192,7 @@ const moreSources = [
   <section class="section section--alt">
     <div class="container">
       <div class="section-heading">
-        <span class="section-heading__eyebrow">Before You Call</span>
+        <span class="section-heading__eyebrow">Before You Hire</span>
         <h2>Roofing Guides for Salt Lake County Homeowners</h2>
       </div>
       <ul class="guide-links">
