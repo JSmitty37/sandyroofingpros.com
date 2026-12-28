@@ -513,6 +513,22 @@ p:last-child { margin-bottom: 0; }
   color: #94A3B8;
 }
 
+/* Cards that open a city page. Cards without a page stay plain. */
+a.area-card:hover {
+  border-color: rgba(255,255,255,0.45);
+  text-decoration: none;
+}
+
+a.area-card:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+a.area-card .area-card__city {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ===== Lead Form ===== */
 .lead-form {
   background: #fff;
