@@ -190,6 +190,7 @@ const {
       // Collect data
       const fd   = new FormData(form);
       const data = Object.fromEntries(fd.entries());
+      data.page = location.pathname;
 
       // Button loading state
       submitBtn.disabled    = true;
