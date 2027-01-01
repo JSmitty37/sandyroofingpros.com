@@ -7,6 +7,7 @@ import ServiceFaq from '../../components/ServiceFaq.astro';
 const WRCC = 'https://wrcc-archive.dri.edu/Climate/narrative_ut.php';
 const NWS = 'https://www.weather.gov/slc/spotter';
 const UID = 'https://insurance.utah.gov/consumers/disaster-preparedness/';
+const CLAIMS = 'https://insurance.utah.gov/consumers/home-insurance/home-claims-info/';
 const SCAM = 'https://insurance.utah.gov/roofing-scams-hail-yes';
 const DOPL = 'https://secure.utah.gov/llv/search/index.html';
 const link = (url: string, text: string) => `<a href="${url}" rel="noopener">${text}</a>`;
@@ -42,7 +43,7 @@ const faqs = [
   },
   {
     q: 'Should I call my insurance company or a roofer first?',
-    a: `Either is fine. The Utah Insurance Department says to report the claim to your insurer, which sends an adjuster at no cost to you. It also says not to sign a repair contract before the adjuster looks at the damage (${link(UID, 'Utah Insurance Department')}).`,
+    a: `Call your insurer as soon as you can (${link(CLAIMS, 'Utah Insurance Department')}). They send an adjuster at no cost to you. You can still ask a local roofer to look at the roof while you wait. Just don't sign a repair contract before the adjuster looks at the damage (${link(UID, 'Utah Insurance Department')}).`,
   },
   {
     q: 'A roofer offered to cover my deductible. Is that OK?',
@@ -153,8 +154,7 @@ const breadcrumbSchema = {
         <h2>Tell Us What the Storm Did</h2>
         <p>
           More reading: <a href="/services/">all roofing services</a> ·
-          <a href="/blog/hail-damage-roof-repair-salt-lake-city/">hail damage guide</a> ·
-          <a href="/blog/how-to-spot-storm-damage/">how to spot storm damage</a>
+          <a href="/blog/hail-damage-roof-repair-salt-lake-city/">how to spot hail and wind damage</a>
         </p>
       </div>
       <LeadForm
