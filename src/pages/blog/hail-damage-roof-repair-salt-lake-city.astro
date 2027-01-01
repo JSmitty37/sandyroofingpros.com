@@ -5,6 +5,7 @@ import ServiceFaq from '../../components/ServiceFaq.astro';
 // Utah Insurance Department pages. Each insurance claim below links to the page that backs it.
 const CLAIMS = 'https://insurance.utah.gov/consumers/home-insurance/home-claims-info/';
 const DISASTER = 'https://insurance.utah.gov/consumers/disaster-preparedness/';
+const CLAIM_STEPS = `${DISASTER}#disaster-claims-process`;
 const link = (url: string, text: string) => `<a href="${url}" rel="noopener">${text}</a>`;
 
 const articleSchema = {
@@ -45,7 +46,7 @@ const faqs = [
   },
   {
     q: 'How soon should I have my roof checked after a storm?',
-    a: `As soon as you can. Most insurers set a time limit for filing a claim (${link(DISASTER, 'Utah Insurance Department')}), and fresh damage is easier to tie to the storm.`,
+    a: `As soon as you can. Most insurers set a time limit for filing a claim (${link(CLAIM_STEPS, 'Utah Insurance Department')}), and fresh damage is easier to tie to the storm.`,
   },
   {
     q: 'What does hail damage roof repair cost in Salt Lake County?',
@@ -185,7 +186,8 @@ const breadcrumbSchema = {
     </div>
     <p>
       Dents in metal don't prove your roof is damaged, but they're a good reason to have the shingles
-      checked.
+      checked. Some grit in the gutters is normal as a roof ages. A lot of new grit after a storm is
+      worth checking.
     </p>
 
     <h2>What Hail Damage Looks Like</h2>
@@ -224,7 +226,7 @@ const breadcrumbSchema = {
         (<a href={CLAIMS} rel="noopener">Utah Insurance Department</a>).
       </li>
       <li>
-        <strong>Stop more damage.</strong> Cover a leak or have someone do it, and save your receipts
+        <strong>Stop more damage.</strong> Have a roofer cover the leak. Don't climb on the roof yourself. Save your receipts
         (<a href={CLAIMS} rel="noopener">Utah Insurance Department</a>). Here's
         <a href="/services/emergency-roof-leak-repair/">what to do about an active leak</a>.
       </li>
@@ -235,7 +237,7 @@ const breadcrumbSchema = {
       </li>
       <li>
         <strong>Wait to sign.</strong> Don't sign a repair contract until the insurance adjuster has
-        looked at the damage (<a href={DISASTER} rel="noopener">Utah Insurance Department</a>).
+        looked at the damage (<a href={CLAIM_STEPS} rel="noopener">Utah Insurance Department</a>).
       </li>
     </ol>
     <p>
