@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import LocalRules from '../../components/LocalRules.astro';
+import ServiceFaq from '../../components/ServiceFaq.astro';
+
+const SANDY = 'https://sandy.utah.gov/building-permits';
+const DRAPER = 'https://www.draperutah.gov/media/14kn2zbn/roofing-permit-policy.pdf';
+const MIDVALE = 'https://www.midvale.utah.gov/government/departments/community_development/building___safety.php';
+const MURRAY = 'https://murray.utah.gov/DocumentCenter/View/15199/Re-Roof-Form-03222024';
+const HERRIMAN = 'https://www.herriman.gov/reroofs';
+const link = (url: string, text: string) => `<a href="${url}" rel="noopener">${text}</a>`;
+
+const rules = {
+  city: 'Local',
+  heading: 'New Roof Permit Rules, City by City',
+  intro: 'Permit rules change from one city to the next. Here is what Sandy and nearby cities say about replacing a roof.',
+  items: [
+    `<strong>Sandy:</strong> a building permit is required for all construction in the city, and "Reroof" is on the list of residential permit types (${link(SANDY, 'Sandy City building permits')}).`,
+    `<strong>Draper:</strong> you need a permit for a full tear-off, and also for new shingles over old ones. A true repair of just the damaged area doesn't need one (${link(DRAPER, 'Draper roofing permit policy')}).`,
+    `<strong>Midvale:</strong> re-roofs need a building permit and building inspections (${link(MIDVALE, 'Midvale Building & Safety')}).`,
+    `<strong>Murray:</strong> a re-roof form goes in with the permit application. It covers details like the ice barrier, drip edge, and attic vents. An asphalt roof gets checked at several stages, from the wood deck to the final look (${link(MURRAY, 'Murray re-roof form')}).`,
+    `<strong>Herriman:</strong> a tear-off down to the wood needs a permit and inspections. Adding one layer of shingles doesn't need a permit, and no more than two layers are allowed (${link(HERRIMAN, 'Herriman re-roofs')}).`,
+    `<strong>Salt Lake City:</strong> see our <a href="/areas/salt-lake-city/">Salt Lake City page</a> for its re-roof rules.`,
+  ],
+  sources: [
+    { name: 'Sandy City: Building Permits', url: SANDY },
+    { name: 'Draper City: Roofing Permit Policy (PDF)', url: DRAPER },
+    { name: 'Midvale City: Building & Safety', url: MIDVALE },
+    { name: 'Murray City: Re-Roof Form (PDF)', url: MURRAY },
+    { name: 'Herriman City: Re-Roofs', url: HERRIMAN },
+  ],
+};
+
+const faqs = [
+  {
+    q: 'Who gets the permit for a new roof?',
+    a: `Ask before you sign, and get the answer in writing. In Sandy, a permit is required for all construction (${link(SANDY, 'Sandy City building permits')}). Ask the roofer who will apply for it, who will schedule any inspections, and whether the fee is in the price.`,
+  },
+  {
+    q: 'What if there is bad wood under the old shingles?',
+    a: 'No one can see all of the wood until the old roof comes off. Ask for a set price per sheet to replace bad wood, written into the estimate. Also ask the roofer to show you photos before they add to the bill.',
+  },
+  {
+    q: 'Can I switch to metal or tile?',
+    a: 'Often, but weight matters. A heavier roof, like tile, may need the framing checked first. Ask the roofer and your city before you pick a heavier material.',
+  },
+  {
+    q: 'What if I have solar panels?',
+    a: `Tell the roofer up front, because the panels have to come off first. Your city may want to know too. Herriman asks you to write on the permit form that the solar will be removed and replaced. Changing the solar setup takes a separate permit there (${link(HERRIMAN, 'Herriman re-roofs')}).`,
+  },
+  {
+    q: 'Will insurance pay for a new roof?',
+    a: 'It depends on your policy and what caused the damage. Storm damage may be covered. Age and wear usually are not. Your policy and your insurer have the final word.',
+  },
+  {
+    q: 'What should I pick on the form for a new roof?',
+    a: 'Pick "Other / Not Sure" under Service Needed. Then write "new roof" in the box that asks you to describe your roof problem. It helps to add the roof\'s age if you know it.',
+  },
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Roof Replacement in Sandy, UT",
+  "serviceType": "Roofing contractor matching",
+  "description": "Help finding an independent local roofer for a roof replacement in Sandy and Salt Lake County, Utah. Free estimates.",
+  "areaServed": { "@type": "City", "name": "Sandy", "sameAs": "https://en.wikipedia.org/wiki/Sandy,_Utah" },
+  "provider": { "@type": "HomeAndConstructionBusiness", "name": "Sandy Roofing Pros", "url": "https://sandyroofingpros.com" }
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sandyroofingpros.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://sandyroofingpros.com/services/" },
+    { "@type": "ListItem", "position": 3, "name": "Roof Replacement", "item": "https://sandyroofingpros.com/services/roof-replacement/" }
+  ]
+};
+---
+
+<BaseLayout
+  title="Roof Replacement in Sandy, UT | Repair or Replace?"
+  description="Is it time for a new roof in Sandy, Utah? See when to repair or replace, what to ask for in an estimate, and the permit rules in nearby cities."
+  canonicalUrl="/services/roof-replacement/"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Roof Replacement in Sandy, UT</h1>
+      <p>
+        Not sure if you need a new roof or just a repair? Here's how to tell, what to ask
+        for in an estimate, and what your city says about permits. We'll work on
+        connecting you with an independent local roofer.
+      </p>
+      <div class="hero__ctas" style="justify-content:center; margin-top:1.5rem;">
+        <a href="#replacement-form-wrapper" class="btn btn--primary btn--lg">Request a Replacement Estimate</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section">
+    <div class="service-section__photo">
+      <img
+        src="/images/roofer-working.jpg"
+        alt="Two workers on a steep roof covered in underlayment, before the shingles go on"
+        width="1200"
+        height="320"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="container">
+      <div class="replace-guide">
+        <h2>Should You Repair or Replace Your Roof?</h2>
+        <p>
+          It mostly comes down to how much of the roof is worn out. A roofer has to see it
+          to say for sure, but this table is a good place to start.
+        </p>
+        <table class="replace-table">
+          <thead>
+            <tr><th scope="col">What you see</th><th scope="col">Often a repair</th><th scope="col">Often a new roof</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Shingles</th><td>A few are missing or cracked</td><td>Most are curled, cracked, or bare</td></tr>
+            <tr><th scope="row">Leaks</th><td>One leak in one spot</td><td>Leaks in several places, or they keep coming back</td></tr>
+            <tr><th scope="row">Wood under the shingles</th><td>Solid, or one small soft spot</td><td>Soft or sagging in more than one area</td></tr>
+          </tbody>
+        </table>
+        <p>
+          If you're in the middle, ask for both prices: one to fix it and one to replace it.
+          Not ready for a quote? Start with a <a href="/services/roof-inspection/">roof inspection</a>.
+        </p>
+      </div>
+      <div class="service-section__inner" style="align-items:start;">
+        <div>
+          <h2>What a New Roof Job Looks Like</h2>
+          <ul class="service-bullets">
+            <li>The old shingles come off, or new ones go over them if the city and the roof allow it</li>
+            <li>The roofer checks the wood and replaces any bad sheets</li>
+            <li>Ice barrier, underlayment, and flashing go on</li>
+            <li>The new shingles and vents go on</li>
+            <li>The city inspects, if the permit calls for it</li>
+            <li>The old roof gets hauled off and the nails get picked up</li>
+          </ul>
+        </div>
+        <div>
+          <h2>What to Ask for in the Estimate</h2>
+          <ul class="service-bullets">
+            <li>How many old layers come off</li>
+            <li>The price per sheet if some wood is bad</li>
+            <li>The shingle brand, style, and color</li>
+            <li>Whether the flashing and vents are new or reused</li>
+            <li>Who gets the permit and meets the inspector</li>
+            <li>Cleanup, haul-off, and the payment schedule</li>
+          </ul>
+          <p>
+            Get it in writing before any work starts. For what moves the price, see
+            <a href="/blog/roof-repair-cost-utah/">roof costs in Utah</a>. Think a storm did it? See
+            <a href="/services/storm-hail-damage-roof-repair/">storm and hail damage</a> and
+            <a href="/insurance-claims/">insurance claims</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <LocalRules {...rules} />
+
+  <ServiceFaq heading="Roof Replacement Questions From Sandy Homeowners" faqs={faqs} />
+
+  <section class="section section--alt" id="contact-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__eyebrow">Free Estimate</span>
+        <h2>Request a Roof Replacement Estimate</h2>
+        <p>
+          More reading: <a href="/services/">all roofing services</a> ·
+          <a href="/service-area/">where we connect homeowners</a> ·
+          <a href="/faq/">roofing FAQ</a>
+        </p>
+      </div>
+      <LeadForm
+        title="Request a Roof Replacement Estimate"
+        subtitle="We'll work on connecting you with an independent local roofer. It's free to ask."
+        elementId="replacement-form"
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .replace-guide { max-width: 820px; margin: 0 auto 3rem; }
+  .replace-guide h2 { margin-bottom: 0.75rem; }
+  .replace-table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 1.5rem; font-size: 0.95rem; }
+  .replace-table th, .replace-table td { padding: 0.7rem 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid #E2E8F0; }
+  .replace-table thead th { background: #1E293B; color: #fff; }
+</style>
