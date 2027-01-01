@@ -8,5 +8,7 @@ export default defineConfig({
     '/areas/south-jordan': '/service-area/#south-jordan',
     '/areas/west-jordan': '/service-area/#west-jordan',
     '/areas/riverton': '/service-area/#riverton',
+    // Claim guide merged into the insurance claims page (Jan 2027).
+    '/blog/roof-insurance-claim-utah': '/insurance-claims/',
   },
 });

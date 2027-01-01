@@ -1,12 +1,51 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LeadForm from '../components/LeadForm.astro';
+import ServiceFaq from '../components/ServiceFaq.astro';
 
+// Utah Insurance Department pages. Each claim below links to the page that backs it.
+const CLAIMS = 'https://insurance.utah.gov/consumers/home-insurance/home-claims-info/';
+const DISASTER = 'https://insurance.utah.gov/consumers/disaster-preparedness/';
+const POLICY = 'https://insurance.utah.gov/consumers/home-insurance/homeowners-insurance/';
+const GLOSSARY = 'https://insurance.utah.gov/consumers/home-insurance/home-glossary/';
+const COMPLAINT = 'https://insurance.utah.gov/complaints/';
+const link = (url: string, text: string) => `<a href="${url}" rel="noopener">${text}</a>`;
+
+const sources = [
+  { name: 'Home Claims Information', url: CLAIMS },
+  { name: 'Disaster Preparedness', url: DISASTER },
+  { name: 'Homeowners Insurance', url: POLICY },
+  { name: 'Glossary of Homeowner Insurance Terms', url: GLOSSARY },
+  { name: 'Complaints', url: COMPLAINT },
+];
+
+const faqs = [
+  {
+    q: 'How long do I have to file a roof claim in Utah?',
+    a: `It depends on your policy. Most insurers set a time limit (${link(DISASTER, 'Utah Insurance Department')}). Look for the deadline in your policy, or ask your insurer, and call as soon as you can.`,
+  },
+  {
+    q: 'Should I call my insurer or a roofer first?',
+    a: `Call your insurer as soon as possible. That's what the ${link(CLAIMS, 'Utah Insurance Department')} says to do. You can still ask a local roofer to look at the roof while you wait for the adjuster. Just don't sign a repair contract yet.`,
+  },
+  {
+    q: 'What should I have ready when I call?',
+    a: `Have your policy number, the date of the storm, and photos or video of the damage. Ask which forms and papers your insurer needs (${link(CLAIMS, 'Utah Insurance Department')}).`,
+  },
+  {
+    q: 'What if the roofer finds more damage later?',
+    a: `Call your insurer. If hidden damage turns up that the adjuster didn't see, the ${link(DISASTER, 'Utah Insurance Department')} says to contact the insurer to settle the difference.`,
+  },
+  {
+    q: 'Do I need a public adjuster?',
+    a: `Not always. A public adjuster is someone you hire to help with a hard claim, and they usually take a share of the payout. In Utah they must be licensed with the state insurance department (${link(GLOSSARY, 'state glossary')}).`,
+  },
+];
 ---
 
 <BaseLayout
   title="Roof Insurance Claims in Utah | Sandy Roofing Pros"
-  description="How a roof damage insurance claim works in Utah: what to document, how to file, and why timing matters for homeowners in Salt Lake County."
+  description="How a roof insurance claim works in Utah: what's usually covered, how to file, how payouts work, and what to do if your claim is denied or comes in low."
   canonicalUrl="/insurance-claims/"
 >
 
@@ -14,131 +53,137 @@ import LeadForm from '../components/LeadForm.astro';
     <div class="container">
       <h1>Roof Damage Insurance Claims — What Utah Homeowners Need to Know</h1>
       <p>
-        Filing a storm damage claim for your roof is more time-sensitive than most
-        homeowners realize. Here's how the process works — and how to protect yourself.
+        Storm hit your roof? Here's what's usually covered, how to file, how the money works,
+        and where to get help if you and your insurer don't agree.
       </p>
     </div>
   </section>
 
-  <!-- What Qualifies -->
   <section class="section">
     <div class="container">
-      <div style="max-width:820px; margin:0 auto;">
+      <div class="claims-guide">
 
-        <div class="section-heading" style="text-align:left; margin-bottom:2rem;">
-          <span class="section-heading__eyebrow">Section 1</span>
-          <h2>What Qualifies for an Insurance Claim</h2>
+        <h2>What's Usually Covered</h2>
+        <p>
+          Every policy is different, so check yours. Here's what the
+          <a href={CLAIMS} rel="noopener">Utah Insurance Department</a> says about most standard
+          homeowners policies.
+        </p>
+        <div class="claims-cols">
+          <div>
+            <h3>Usually covered</h3>
+            <ul>
+              <li>Wind and wind-driven rain</li>
+              <li>Hail (<a href={DISASTER} rel="noopener">state disaster page</a>)</li>
+              <li>Trees or other objects that fall on your home</li>
+              <li>A collapse from the weight of ice or snow</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Usually not covered</h3>
+            <ul>
+              <li>Water damage inside when the storm didn't damage your roof or walls</li>
+              <li>Flood damage</li>
+              <li>Removing a fallen tree that didn't land on your home</li>
+            </ul>
+          </div>
         </div>
         <p>
-          Standard homeowner's insurance in Utah covers sudden, accidental damage caused
-          by storms — hail, wind, lightning, and falling debris. The key phrase insurers
-          use is <strong>"sudden and accidental."</strong> If a hailstorm hits Sandy in
-          July and damages your shingles, that qualifies. If your shingles are cracked
-          because they're 22 years old and overdue for replacement, that does not.
-        </p>
-        <p>What's typically covered:</p>
-        <ul style="padding-left:1.25rem; margin-bottom:1.25rem; color:#64748B; line-height:1.85;">
-          <li>Hail damage to shingles, gutters, and flashing</li>
-          <li>Wind damage — missing or lifted shingles, damaged ridge caps</li>
-          <li>Impact from fallen tree branches or debris</li>
-          <li>Ice dam damage (varies by policy — check yours)</li>
-        </ul>
-        <p>What typically isn't:</p>
-        <ul style="padding-left:1.25rem; margin-bottom:1.5rem; color:#64748B; line-height:1.85;">
-          <li>Gradual deterioration and general wear</li>
-          <li>Damage from deferred maintenance</li>
-          <li>Pre-existing damage that predates the storm event</li>
-        </ul>
-        <p>
-          When in doubt, get an inspection. A local roofer can tell you whether
-          what's on your roof reads as storm damage or wear — before you spend any time
-          on a claim that won't go anywhere.
+          Is your roof old or worn? Ask your insurer how your policy handles age and wear before
+          you count on a payout. Not sure what you're looking at? See
+          <a href="/services/storm-hail-damage-roof-repair/">storm and hail damage</a>.
         </p>
 
-        <hr style="border:none; border-top:1px solid #E2E8F0; margin:3rem 0;" />
-
-        <div class="section-heading" style="text-align:left; margin-bottom:2rem;">
-          <span class="section-heading__eyebrow">Section 2</span>
-          <h2>How to File a Storm Damage Claim</h2>
-        </div>
-        <p>
-          You can call your insurer or a roofer first. Either way, it helps to have your own
-          photos and a written inspection report when the adjuster comes. Our
-          <a href="/services/storm-hail-damage-roof-repair/">storm and hail damage page</a> has
-          claim tips from the Utah Insurance Department. Here are the main steps:
-        </p>
-
-        <ol style="padding-left:1.5rem; color:#64748B; line-height:2; margin-bottom:1.5rem;">
+        <h2>How to File a Roof Claim</h2>
+        <ol class="claims-steps">
           <li>
-            <strong style="color:#1E293B;">Get a roof inspection.</strong>
-            A local roofer can document the damage with photos, measurements, and a
-            written report.
+            <strong>Take photos or video.</strong> Get the roof from the ground, the gutters, and any
+            leaks inside. Write down the date of the storm.
           </li>
           <li>
-            <strong style="color:#1E293B;">Call your insurer and open a claim.</strong>
-            Reference the storm date and describe the damage. They'll assign an adjuster
-            and schedule a visit.
+            <strong>Call your insurer as soon as you can.</strong> Have your policy number ready, and
+            ask what forms they need (<a href={CLAIMS} rel="noopener">Utah Insurance Department</a>).
           </li>
           <li>
-            <strong style="color:#1E293B;">Ask your roofer to be there for the adjuster visit.</strong>
-            They can point out the damage they found, and you can share their photos and
-            report with the adjuster.
+            <strong>Stop more damage.</strong> Cover the leak or have someone do it, and save your
+            receipts (<a href={CLAIMS} rel="noopener">Utah Insurance Department</a>). Here's
+            <a href="/services/emergency-roof-leak-repair/">what to do about an active leak</a>.
           </li>
           <li>
-            <strong style="color:#1E293B;">Review the settlement estimate carefully.</strong>
-            Compare it to your roofer's assessment before signing anything. If there's
-            a significant gap, you have grounds to dispute.
+            <strong>Meet the adjuster.</strong> Your insurer sends one at no cost to you
+            (<a href={DISASTER} rel="noopener">Utah Insurance Department</a>). If a roofer has looked
+            at the damage, share their photos and ask if they can be there.
+          </li>
+          <li>
+            <strong>Get a written estimate.</strong> Don't sign a repair contract until the adjuster
+            has looked at the damage, and don't pay the full amount up front
+            (<a href={DISASTER} rel="noopener">Utah Insurance Department</a>).
+          </li>
+          <li>
+            <strong>Agree on the cost, then fix it for good.</strong> Hold off on permanent repairs
+            until your insurer has inspected the home and you've agreed on the cost
+            (<a href={CLAIMS} rel="noopener">Utah Insurance Department</a>).
           </li>
         </ol>
 
-        <hr style="border:none; border-top:1px solid #E2E8F0; margin:3rem 0;" />
-
-        <div class="section-heading" style="text-align:left; margin-bottom:2rem;">
-          <span class="section-heading__eyebrow">Section 3</span>
-          <h2>Why Timing Matters More Than You Think</h2>
-        </div>
+        <h2>How the Payout Works</h2>
         <p>
-          Your policy sets the deadline to file, so check its "duties after loss" section.
-          Acting soon after the storm usually helps. Here's why:
+          Your policy may pay actual cash value (ACV) or replacement cost value (RCV). Find out which
+          one you have, because it can change your check a lot. Your deductible is the part you pay
+          before insurance pays.
         </p>
-        <ul style="padding-left:1.25rem; margin-bottom:1.25rem; color:#64748B; line-height:1.85;">
-          <li>
-            Weather continues to cause additional damage that complicates what was
-            caused by the storm versus what happened afterward
-          </li>
-          <li>
-            Insurance companies match claims against weather data by date — the sooner
-            you file, the cleaner the data match for your storm event
-          </li>
-          <li>
-            Some policies have language that limits coverage if "known damage was not
-            reported promptly"
-          </li>
-          <li>
-            After a widespread storm event, roofers' schedules fill up fast — early movers
-            get earlier inspection dates
-          </li>
-        </ul>
+        <table class="claims-table">
+          <thead>
+            <tr><th scope="col">Coverage</th><th scope="col">What it pays</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">RCV</th><td>The cost to repair or replace with similar materials, minus your deductible</td></tr>
+            <tr><th scope="row">ACV</th><td>That cost, minus an amount for age and wear, minus your deductible. It often won't cover the full repair.</td></tr>
+          </tbody>
+        </table>
         <p>
-          Don't wait for it to leak. A roof that's leaking has almost certainly been
-          compromised for longer than you realize — and the interior damage that follows
-          is a separate claim problem you didn't need.
+          Source: <a href={POLICY} rel="noopener">Utah Insurance Department, homeowners insurance</a>.
+        </p>
+        <p>
+          The money may come in more than one payment. If you have a mortgage, the check may be made
+          out to you and your lender (<a href={DISASTER} rel="noopener">Utah Insurance Department</a>).
+          Ask your insurer if any money is held back until the work is done, and what you need to send
+          to get it.
+        </p>
+        <p>
+          Also ask about help with living costs if you can't stay in your home, and add-ons (called
+          endorsements) that cover more (<a href={CLAIMS} rel="noopener">Utah Insurance Department</a>).
         </p>
 
-        <hr style="border:none; border-top:1px solid #E2E8F0; margin:3rem 0;" />
+        <h2>If Your Claim Is Denied or Comes In Low</h2>
+        <ol class="claims-steps">
+          <li>
+            <strong>Ask why.</strong> Ask your insurer to explain the reason and show you the part of
+            your policy they used.
+          </li>
+          <li>
+            <strong>Compare the numbers.</strong> Put the insurer's estimate next to your roofer's.
+            Look for missing items.
+          </li>
+          <li>
+            <strong>Talk to your insurer.</strong> Don't feel rushed to settle. If you can't agree, the
+            state can help you decide if arbitration or mediation is an option
+            (<a href={DISASTER} rel="noopener">Utah Insurance Department</a>).
+          </li>
+          <li>
+            <strong>Ask the state for help.</strong> You can
+            <a href={COMPLAINT} rel="noopener">file a complaint with the Utah Insurance Department</a>.
+            The page talks a lot about health plans, but it takes home insurance complaints too.
+            It can't force an insurer to pay, but it says many problems get worked out along the way
+            (<a href={CLAIMS} rel="noopener">state claims page</a>).
+          </li>
+        </ol>
 
-        <div class="section-heading" style="text-align:left; margin-bottom:2rem;">
-          <span class="section-heading__eyebrow">Section 4</span>
-          <h2>How We Help</h2>
-        </div>
+        <h2>How We Help</h2>
         <p>
           We work on connecting Salt Lake County homeowners with an independent local roofer. They can
-          inspect the roof, take photos, and write up the damage they find. You can also ask
-          them to be there when the adjuster visits.
-        </p>
-        <p>
-          You're not navigating this alone. An inspection gives you a clear picture of
-          what you're dealing with before you make any decisions.
+          inspect the roof, take photos, and write up the damage they find. You can share
+          that with your insurer.
         </p>
 
         <div style="background:#FEF2F2; border:1px solid #FECACA; border-left:4px solid #B91C1C; border-radius:6px; padding:1.5rem 1.75rem; margin-top:2rem;">
@@ -146,14 +191,24 @@ import LeadForm from '../components/LeadForm.astro';
             Storm just hit your neighborhood?
           </p>
           <p style="color:#7F1D1D; margin-bottom:1rem;">
-            Don't wait. Fill out the form below, and we'll work on connecting you with a local roofer for an inspection.
+            Call your insurer, then fill out the form below. We'll work on connecting you with a local roofer for an inspection.
           </p>
           <a href="#insurance-form-wrapper" class="btn btn--primary">Request an Inspection</a>
+        </div>
+
+        <div class="claims-sources">
+          <h3>Sources: Utah Insurance Department</h3>
+          <ul>
+            {sources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}
+          </ul>
+          <p>Every policy is different. Check yours for the details.</p>
         </div>
 
       </div>
     </div>
   </section>
+
+  <ServiceFaq heading="Roof Claim Questions From Utah Homeowners" faqs={faqs} />
 
   <!-- Lead Form -->
   <section class="section section--alt">
@@ -172,3 +227,20 @@ import LeadForm from '../components/LeadForm.astro';
   </section>
 
 </BaseLayout>
+
+<style>
+  .claims-guide { max-width: 820px; margin: 0 auto; }
+  .claims-guide h2 { margin: 3rem 0 0.75rem; }
+  .claims-guide h2:first-child { margin-top: 0; }
+  .claims-guide h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
+  .claims-guide li { margin-bottom: 0.5rem; }
+  .claims-guide ul, .claims-steps { padding-left: 1.25rem; line-height: 1.7; color: #374151; }
+  .claims-guide ul { list-style: disc; }
+  .claims-steps { list-style: decimal; margin-bottom: 1.5rem; }
+  .claims-steps li { margin-bottom: 0.85rem; }
+  .claims-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; margin: 1.25rem 0; }
+  .claims-table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 1rem; font-size: 0.95rem; }
+  .claims-table th, .claims-table td { padding: 0.7rem 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid #E2E8F0; }
+  .claims-table thead th { background: #1E293B; color: #fff; }
+  .claims-sources { margin-top: 2.5rem; font-size: 0.9rem; color: #475569; }
+</style>
