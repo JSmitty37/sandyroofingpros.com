@@ -26,10 +26,10 @@ import LeadForm from '../../components/LeadForm.astro';
     <div class="container">
       <div class="section-heading">
         <span class="section-heading__eyebrow">Pick What You Need</span>
-        <h2>Three Ways We Can Help</h2>
+        <h2>Four Ways We Can Help</h2>
         <p>Each page explains the problem, links the official Utah and Sandy sources, and answers common questions.</p>
       </div>
-      <div class="services-grid">
+      <div class="services-grid" style="grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr));">
 
         <div class="service-card">
           <div class="service-card__img">
@@ -70,6 +70,20 @@ import LeadForm from '../../components/LeadForm.astro';
               looks at, and what permits a new roof may need.
             </p>
             <a href="/services/roof-inspection/" class="btn btn--primary">Roof Inspections</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card__img">
+            <img src="/images/roofer-working.jpg" alt="Two workers on a steep roof covered in underlayment" width="480" height="190" loading="lazy" decoding="async" />
+          </div>
+          <div class="service-card__body">
+            <h3>Roof Replacement</h3>
+            <p>
+              Old or worn-out roof? See when to repair or replace, what to ask for in an
+              estimate, and the permit rules in your city.
+            </p>
+            <a href="/services/roof-replacement/" class="btn btn--primary">Roof Replacement</a>
           </div>
         </div>
 
