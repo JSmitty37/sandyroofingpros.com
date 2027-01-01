@@ -1,12 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceFaq from '../../components/ServiceFaq.astro';
 
+// Utah Insurance Department pages. Each insurance claim below links to the page that backs it.
+const CLAIMS = 'https://insurance.utah.gov/consumers/home-insurance/home-claims-info/';
+const DISASTER = 'https://insurance.utah.gov/consumers/disaster-preparedness/';
+const CLAIM_STEPS = `${DISASTER}#disaster-claims-process`;
+const link = (url: string, text: string) => `<a href="${url}" rel="noopener">${text}</a>`;
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Hail Damage Roof Repair in Salt Lake City & Sandy, Utah (2026 Guide)",
-  "description": "How to identify hail damage on your Utah roof, what the insurance claim process looks like, and what repairs cost in Salt Lake County in 2026.",
+  "headline": "Hail Damage Roof Repair in Salt Lake City & Sandy, Utah",
+  "description": "How to spot hail and wind damage on your Utah roof, what to do after a storm, and how to ask for an inspection in Salt Lake County.",
   "author": {
     "@type": "Organization",
     "name": "Sandy Roofing Pros",
@@ -22,51 +28,35 @@ const articleSchema = {
     }
   },
   "datePublished": "2026-05-14",
-  "dateModified": "2026-05-14",
+  "dateModified": "2027-01-01",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://sandyroofingpros.com/blog/hail-damage-roof-repair-salt-lake-city/"
   }
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How do I know if my roof has hail damage in Utah?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Look for dents on metal gutters, downspouts, and AC units — these are the clearest ground-level indicators. On the roof itself, hail leaves random circular bruise marks on shingles where granules have been knocked off, exposing the dark asphalt mat underneath. Hail damage on asphalt shingles often isn't visible from the ground; a roofer with an active Utah license needs to get on the roof to assess properly."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does insurance cover hail damage to my roof in Utah?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes — most Utah homeowners insurance policies cover hail damage under the dwelling coverage portion of your policy. You'll pay your deductible and your insurer pays the rest, subject to your policy. Check the 'duties after loss' section of your policy for your claim deadline. Deadlines vary by policy, and filing late is a common reason claims are denied."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How soon after a hailstorm should I get my roof inspected?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "As soon as possible, ideally within a few weeks of the storm. Your policy sets the deadline, and the sooner you document, the easier it is to show the damage is from the storm and not old wear. After a major storm event, roofers get booked quickly."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does hail damage roof repair cost in Salt Lake County?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Hail repair prices depend on how many slopes are damaged, roof size and pitch, and whether a full replacement is needed. A roofer has to see the roof to price it. If the damage is covered by insurance, your out-of-pocket cost is typically your deductible."
-      }
-    }
-  ]
-};
+const faqs = [
+  {
+    q: 'How do I know if my roof has hail damage?',
+    a: "Start on the ground. Look for dents in metal gutters, downspouts, vents, and your outdoor AC unit. On shingles, hail often leaves round, dark spots where the grit is gone. Those are hard to see from the yard, so have a roofer check up close.",
+  },
+  {
+    q: 'Does insurance cover hail damage in Utah?',
+    a: `Usually. The Utah Insurance Department says just about every homeowners policy covers hail (${link(DISASTER, 'Utah Insurance Department')}). What you get paid depends on your policy and your deductible. See <a href="/insurance-claims/">how payouts work</a>.`,
+  },
+  {
+    q: 'How soon should I have my roof checked after a storm?',
+    a: `As soon as you can. Most insurers set a time limit for filing a claim (${link(CLAIM_STEPS, 'Utah Insurance Department')}), and fresh damage is easier to tie to the storm.`,
+  },
+  {
+    q: 'What does hail damage roof repair cost in Salt Lake County?',
+    a: "It depends on how much of the roof was hit, its size and slope, and whether it needs a repair or a full replacement. A roofer has to see the roof to price it.",
+  },
+  {
+    q: 'Is a hail damage inspection free?',
+    a: "It depends on the roofer, so ask before you book.",
+  },
+];
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -81,12 +71,11 @@ const breadcrumbSchema = {
 
 <BaseLayout
   title="Hail Damage Roof Repair in Salt Lake City & Sandy, UT"
-  description="How to spot hail damage on your Utah roof, what to know before you file an insurance claim, and how to ask for an inspection in Salt Lake County."
+  description="How to spot hail and wind damage on your Utah roof, what to do after a storm, and how to ask for an inspection in Salt Lake County."
   canonicalUrl="/blog/hail-damage-roof-repair-salt-lake-city/"
 >
 
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
   <style>
@@ -137,20 +126,6 @@ const breadcrumbSchema = {
     .blog-content p { line-height: 1.8; color: #374151; margin-bottom: 1.2rem; }
     .blog-content ul { line-height: 1.8; color: #374151; margin-bottom: 1.2rem; padding-left: 1.5rem; }
     .blog-content li { margin-bottom: 0.4rem; }
-    .callout {
-      background: #EFF6FF;
-      border-left: 4px solid #2563EB;
-      padding: 1.25rem 1.5rem;
-      border-radius: 0 6px 6px 0;
-      margin: 1.5rem 0;
-    }
-    .callout.warning {
-      background: #FFFBEB;
-      border-left-color: #D97706;
-    }
-    .callout p { margin-bottom: 0; }
-    .callout strong { color: #1e40af; }
-    .callout.warning strong { color: #92400e; }
     .damage-checklist {
       background: #f0fdf4;
       border: 1px solid #86efac;
@@ -160,14 +135,6 @@ const breadcrumbSchema = {
     }
     .damage-checklist h3 { color: #166534; margin-top: 0; }
     .damage-checklist li { color: #15803d; }
-    .faq-item {
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 1rem;
-    }
-    .faq-item h3 { margin-top: 0; font-size: 1.05rem; }
-    .faq-item p { margin-bottom: 0; }
     .blog-cta {
       background: linear-gradient(135deg, #0f2a4a 0%, #1a3f6f 100%);
       color: white;
@@ -178,26 +145,10 @@ const breadcrumbSchema = {
     }
     .blog-cta h2 { color: white; font-size: 1.6rem; margin: 0 0 0.75rem; }
     .blog-cta p { color: rgba(255,255,255,0.85); margin-bottom: 1.5rem; }
-    .step-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin: 1.5rem 0;
-    }
-    .step-card {
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 1.25rem;
-    }
-    .step-number {
-      font-size: 2rem;
-      font-weight: 900;
-      color: #0f2a4a;
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-    .step-card h3 { margin: 0 0 0.5rem; font-size: 1rem; }
-    .step-card p { margin: 0; font-size: 0.9rem; color: #6b7280; }
+    .blog-steps { list-style: decimal; line-height: 1.8; color: #374151; margin-bottom: 1.2rem; padding-left: 1.5rem; }
+    .blog-steps li { margin-bottom: 0.75rem; }
+    .blog-content--cta { padding-top: 0; }
+    .blog-content--cta .blog-cta { margin-top: 0; }
   </style>
 
   <!-- Hero -->
@@ -205,7 +156,7 @@ const breadcrumbSchema = {
     <div class="container">
       <span class="blog-badge">Storm Damage Guide · Salt Lake County</span>
       <h1>Hail Damage Roof Repair in Salt Lake City &amp; Sandy, Utah</h1>
-      <p class="blog-meta">By Sandy Roofing Pros &nbsp;·&nbsp; Updated May 2026 &nbsp;·&nbsp; 9 min read</p>
+      <p class="blog-meta">By Sandy Roofing Pros &nbsp;·&nbsp; Updated January 2027</p>
     </div>
   </div>
 
@@ -213,207 +164,117 @@ const breadcrumbSchema = {
   <div class="blog-content">
 
     <p>
-      Salt Lake County gets hit by hail more often than most Utah homeowners expect. The valley's
-      geography — sitting between the Wasatch Range to the east and the Oquirrh Mountains to the west —
-      creates conditions that funnel summer storm cells directly over populated areas in Sandy, Draper,
-      South Jordan, and Midvale. A single late-spring storm can damage hundreds of roofs in a single afternoon.
+      Did hail or high wind just hit your neighborhood? Here's how to check your roof from the ground,
+      what hail and wind damage look like, and what to do next.
     </p>
+
+    <h2>Start on the Ground</h2>
     <p>
-      The problem: most hail damage isn't visible from the ground. Homeowners assume their roof is fine,
-      skip the inspection, and find out two years later when a leak shows up in their ceiling — well outside
-      the insurance filing window. This guide covers how to spot hail damage, what to do next, and what it
-      actually costs to fix in Salt Lake County in 2026.
+      Stay off the roof. Walk around your house and look up. Take a photo of anything that looks
+      different.
     </p>
-
-    <h2>How Utah Hailstorms Damage Roofs</h2>
-
-    <p>
-      Asphalt shingles are the dominant roofing material in Salt Lake County. When hailstones — even
-      smaller ones in the 3/4" to 1" range — strike shingles at velocity, they knock the protective
-      granule coating off the surface. Those granules aren't decorative. They're the shingle's UV
-      protection and waterproofing layer. Once they're gone, the asphalt mat underneath is exposed to
-      sun and moisture, and shingle lifespan drops dramatically.
-    </p>
-    <p>
-      Larger hail (1.5"+, which is not unusual in SLC metro summer storms) can crack the shingle mat
-      entirely, creating direct water intrusion points. This kind of damage can start leaking
-      immediately or take months to show up inside the home.
-    </p>
-
-    <h3>Why Sandy and South County Get Hit Hard</h3>
-    <p>
-      The Point of the Mountain area between Salt Lake and Utah counties acts as a storm convergence
-      zone. Summer thunderstorm cells that build over Utah County frequently track northeast along
-      the Wasatch Front, hitting Sandy, Draper, and Cottonwood Heights with their full intensity
-      before weakening over the valley floor. It's not uncommon for a storm to cause significant
-      hail damage in Sandy while barely affecting downtown Salt Lake City.
-    </p>
-
-    <h2>How to Tell If Your Roof Has Hail Damage</h2>
-
-    <p>
-      You don't have to get on the roof to find the first indicators. Start on the ground with these
-      checks, then call for a professional inspection.
-    </p>
-
     <div class="damage-checklist">
-      <h3>✅ Ground-Level Hail Damage Checklist</h3>
+      <h3>Ground Checklist</h3>
       <ul>
-        <li>Dents or dings on metal gutters and downspouts</li>
-        <li>Dents on AC condenser fins (metal fins on the outdoor unit)</li>
-        <li>Granules collected in gutters or in downspout splash areas (looks like coarse sand)</li>
-        <li>Dents on wood fascia or painted trim</li>
-        <li>Damage to window screens, sills, or shutters</li>
-        <li>Damage to deck furniture, fencing, or vehicles parked outside</li>
+        <li>Shingles that are missing, lifted, curled, or lying in the yard</li>
+        <li>Dents in metal gutters, downspouts, vents, or a metal mailbox</li>
+        <li>Dents in the thin metal fins on your outdoor AC unit</li>
+        <li>Grit from the shingles in your gutters or below a downspout (it looks like coarse sand)</li>
+        <li>Branches or other debris on the roof</li>
+        <li>Damage to window screens, painted trim, or siding</li>
       </ul>
     </div>
-
     <p>
-      If you're seeing any of these, there's a very high probability your shingles took a hit too.
-      The next step is a roof-level inspection by a roofer with an active Utah license who knows what hail impact
-      marks look like on asphalt shingles specifically.
+      Dents in metal don't prove your roof is damaged, but they're a good reason to have the shingles
+      checked. Some grit in the gutters is normal as a roof ages. A lot of new grit after a storm is
+      worth checking.
     </p>
 
-    <h3>What Hail Damage Looks Like on Shingles</h3>
+    <h2>What Hail Damage Looks Like</h2>
     <p>
-      On asphalt shingles, hail impact leaves random circular marks (not in any pattern — random
-      is the key word that distinguishes hail from normal blistering or wear). The granules are
-      missing in the impact area, and the dark asphalt mat underneath is visible. Fresh impacts
-      look shiny. Older impacts look weathered and dark. A contractor experienced with insurance
-      work knows the difference and knows how to document it correctly.
+      Hail damage often looks like a bruise, not a hole. Look for round, dark spots where the grit has
+      been knocked off the shingle. The spots are scattered, not in neat rows. They're hard to see from
+      the ground, so a roofer needs to look up close.
+    </p>
+    <p>
+      That grit helps protect the shingle. Without it, the shingle can wear out sooner. The roof may not
+      leak right away, so don't wait for a drip to have it checked.
     </p>
 
-    <div class="callout warning">
-      <p><strong>Don't wait for a leak to confirm damage.</strong> Hail-damaged shingles often don't
-      leak immediately. The water intrusion can start months or years later — by which time your
-      insurance filing window has closed. Get an inspection booked while the damage is fresh and documentable.</p>
-    </div>
-
-    <h2>What to Do After a Hailstorm in Salt Lake County</h2>
-
-    <div class="step-grid">
-      <div class="step-card">
-        <div class="step-number">1</div>
-        <h3>Document the Storm</h3>
-        <p>Note the date of the storm and save any weather alerts or news reports about hail in your area. Your insurer will verify the event.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-number">2</div>
-        <h3>Check Ground-Level Indicators</h3>
-        <p>Look at gutters, AC unit, downspouts. Damage here strongly supports a roof damage claim.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-number">3</div>
-        <h3>Request an Inspection</h3>
-        <p>A roofer with an active Utah license gets on the roof and documents the damage with photos and measurements before your insurance adjuster visit.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-number">4</div>
-        <h3>File the Claim</h3>
-        <p>With contractor documentation in hand, file with your insurer. Don't file without documentation — it weakens the claim.</p>
-      </div>
-    </div>
-
-    <h2>The Insurance Claim Process for Utah Roof Damage</h2>
-
-    <p>
-      Most Utah homeowners insurance policies cover storm damage to roofs under the dwelling coverage
-      portion of the policy. Here's how the process works once you've documented damage:
-    </p>
-
-    <h3>Step 1: File Your Claim</h3>
-    <p>
-      Contact your insurer and report the storm damage. They'll assign a claim number and schedule
-      an adjuster visit. Deadlines vary by policy, so check the "duties after loss" section of yours.
-    </p>
-
-    <h3>Step 2: Adjuster Visit</h3>
-    <p>
-      An adjuster will come out to assess the damage and determine if it meets the threshold for a
-      covered claim. Having a contractor-prepared damage report before this visit is the single most
-      important thing you can do to protect your claim. Adjusters work quickly and can miss damage
-      that a contractor who has spent an hour on the roof will catch.
-    </p>
-
-    <h3>Step 3: The Settlement Offer</h3>
-    <p>
-      The insurer issues an Actual Cash Value (ACV) estimate, which accounts for depreciation. If
-      your roof is 15 years old, they may only offer a fraction of replacement cost up front. Most
-      policies have a Replacement Cost Value (RCV) provision that pays the remaining "recoverable
-      depreciation" once the work is completed and documented. Make sure your contractor understands
-      how to work within RCV/ACV policies.
-    </p>
-
-    <div class="callout">
-      <p><strong>You're allowed to negotiate.</strong> If the adjuster's estimate doesn't match your
-      contractor's documented scope, you can dispute it. A contractor who works insurance claims
-      regularly will help you navigate this process — including supplementing the claim if additional
-      damage is found during the repair.</p>
-    </div>
-
-    <h2>What Affects Hail Damage Repair Costs in Salt Lake County</h2>
-
-    <p>
-      What you'll pay out of pocket depends on your deductible and the extent of the damage.
-      These are the things that change the price of the repair:
-    </p>
-
+    <h2>What Wind Damage Looks Like</h2>
     <ul>
-      <li><strong>Partial repair:</strong> how many sections or slopes took hits</li>
-      <li><strong>Full replacement:</strong> roof size, pitch, material, and how many layers come off</li>
-      <li><strong>Emergency tarping:</strong> roof pitch and the size of the damaged area</li>
-      <li><strong>Hail damage inspection:</strong> ask the roofer for the price before you book</li>
+      <li><strong>Lifted shingles:</strong> look for corners that stick up or shingles that are bent back.</li>
+      <li><strong>The ridge cap:</strong> this is the row of shingles along the very top of the roof. Look for gaps or pieces that have moved.</li>
+      <li><strong>Flashing:</strong> these are the metal strips around chimneys, skylights, and walls. Look for loose or bent edges.</li>
     </ul>
 
+    <h2>Check the Gutters and the Attic</h2>
     <p>
-      If damage is covered by insurance, your actual cost is typically your deductible, and the
-      insurer covers the rest under your policy. This is why prompt documentation matters: a missed
-      deadline can leave you paying for the whole repair.
+      <strong>Gutters:</strong> look at the bottom of each downspout for grit. Check for clogs, dented
+      gutter guards, or a gutter that has pulled away from the house.
+    </p>
+    <p>
+      <strong>Attic:</strong> if you can get in safely, bring a flashlight. Look for water stains, soft
+      or wet wood, or daylight coming through the roof. Take photos of any stains you find.
     </p>
 
-    <h2>Service Area — Hail Damage Help in Salt Lake County</h2>
+    <h2>What to Do After a Storm</h2>
+    <ol class="blog-steps">
+      <li><strong>Save your photos.</strong> Write down the date of the storm too.</li>
+      <li>
+        <strong>Found damage? Call your insurer as soon as you can.</strong> Ask what they need from you
+        (<a href={CLAIMS} rel="noopener">Utah Insurance Department</a>).
+      </li>
+      <li>
+        <strong>Stop more damage.</strong> Have a roofer cover the leak. Don't climb on the roof yourself. Save your receipts
+        (<a href={CLAIMS} rel="noopener">Utah Insurance Department</a>). Here's
+        <a href="/services/emergency-roof-leak-repair/">what to do about an active leak</a>.
+      </li>
+      <li>
+        <strong>Ask for a roof inspection.</strong> A local roofer can check the shingles up close and
+        take photos you can share with your insurer. Here's
+        <a href="/services/roof-inspection/">what a roof inspection covers</a>.
+      </li>
+      <li>
+        <strong>Wait to sign.</strong> Don't sign a repair contract until the insurance adjuster has
+        looked at the damage (<a href={CLAIM_STEPS} rel="noopener">Utah Insurance Department</a>).
+      </li>
+    </ol>
     <p>
-      We work on connecting homeowners with local roofers for post-hail inspections throughout the SLC metro area,
-      including <a href="/">Sandy</a>, <a href="/areas/draper/">Draper</a>,
+      For the full steps, how payouts work, and what to do if you're denied, see
+      <a href="/insurance-claims/">how roof insurance claims work in Utah</a>.
+    </p>
+
+    <h2>What Changes the Cost of a Hail Repair</h2>
+    <ul>
+      <li><strong>Repair:</strong> how many parts of the roof were hit</li>
+      <li><strong>Full replacement:</strong> roof size, slope, material, and how many layers come off</li>
+      <li><strong>Emergency tarp:</strong> roof slope and the size of the damaged area</li>
+    </ul>
+    <p>
+      A roofer has to see the roof to price it. Read more about
+      <a href="/blog/roof-repair-cost-utah/">what roof repair costs in Utah</a>.
+    </p>
+
+    <h2>Storm Damage Help in Salt Lake County</h2>
+    <p>
+      We work on connecting homeowners with local roofers for roof inspections after a storm in
+      <a href="/">Sandy</a>, <a href="/areas/draper/">Draper</a>,
       <a href="/service-area/#south-jordan">South Jordan</a>, <a href="/areas/murray/">Murray</a>,
       <a href="/areas/midvale/">Midvale</a>, <a href="/service-area/#west-jordan">West Jordan</a>,
       <a href="/areas/cottonwood-heights/">Cottonwood Heights</a>, <a href="/areas/herriman/">Herriman</a>,
       <a href="/service-area/#riverton">Riverton</a>, and <a href="/areas/salt-lake-city/">Salt Lake City</a>.
-      If you're in Salt Lake County and a storm just rolled through, request an inspection soon, because roofers get busy after big storms.
     </p>
 
-    <!-- FAQ -->
-    <h2>Frequently Asked Questions</h2>
+  </div>
 
-    <div class="faq-item">
-      <h3>How do I know if my roof has hail damage in Utah?</h3>
-      <p>Look for dents on metal gutters, downspouts, and AC units — these are the clearest ground-level indicators. On the roof itself, hail leaves random circular bruise marks on shingles where granules have been knocked off, exposing the dark asphalt mat underneath. A roofer with an active Utah license needs to get on the roof to assess properly.</p>
-    </div>
+  <ServiceFaq heading="Hail Damage Questions From Utah Homeowners" faqs={faqs} />
 
-    <div class="faq-item">
-      <h3>Does insurance cover hail damage to my roof in Utah?</h3>
-      <p>Yes — most Utah homeowners insurance policies cover hail damage under dwelling coverage. You pay your deductible and your insurer pays the rest, subject to your policy. Check the "duties after loss" section of your policy for your claim deadline. Deadlines vary by policy, and filing late is a common reason claims are denied.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>How soon after a hailstorm should I get my roof inspected?</h3>
-      <p>As soon as possible — ideally within a few weeks. Your policy's deadline may count from the storm date, not from when you notice damage. After a major SLC storm, roofers book up fast.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>What does hail damage roof repair cost in Salt Lake County?</h3>
-      <p>Hail repair prices depend on how many slopes are damaged, roof size and pitch, and whether a full replacement is needed. A roofer has to see the roof to price it. If the damage is covered by insurance, your out-of-pocket cost is typically your deductible.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Is a hail damage inspection free in Sandy or South Jordan?</h3>
-      <p>It depends on the roofer, so ask before you book. We'll work on connecting you with a local roofer in Salt Lake County. A roofer can check the roof, document any damage with photos and measurements, and help you understand your options before you file with your insurer.</p>
-    </div>
-
+  <div class="blog-content blog-content--cta">
     <!-- CTA -->
     <div class="blog-cta">
       <h2>Hail Hit Your Neighborhood? Request an Inspection.</h2>
-      <p>A local roofer can document the damage for your insurance claim. It's free to ask, with no obligation.</p>
+      <p>A local roofer can check the damage and take photos for your insurance claim. It's free to ask, with no obligation.</p>
       <a href="/#get-estimate" class="btn btn--accent btn--lg">Request an Inspection</a>
     </div>
 
