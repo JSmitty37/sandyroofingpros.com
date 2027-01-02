@@ -1,13 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import ServiceFaq from '../../components/ServiceFaq.astro';
+
+// Utah Insurance Department page that backs the insurance steps below.
+const CLAIMS = 'https://insurance.utah.gov/consumers/home-insurance/home-claims-info/';
+const link = (url: string, text: string) => `<a href="${url}" rel="noopener">${text}</a>`;
 
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Emergency Roof Leak Repair in Sandy, Utah — What to Do Right Now",
-  "description": "Active roof leak in Sandy, UT? This guide covers exactly what to do in the first 30 minutes, when it's truly an emergency, and how to find a local roofer.",
+  "headline": "What to Do When Your Roof Leaks in Sandy, Utah",
+  "description": "Roof leaking in Sandy, UT right now? What to do first, what affects the cost, how insurance handles leaks, and how to reach a local roofer.",
   "author": {
     "@type": "Organization",
     "name": "Sandy Roofing Pros",
@@ -23,51 +28,31 @@ const articleSchema = {
     }
   },
   "datePublished": "2026-05-14",
-  "dateModified": "2026-05-14",
+  "dateModified": "2027-01-01",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://sandyroofingpros.com/blog/emergency-roof-leak-repair-sandy-utah/"
   }
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How fast can a roofer respond to an emergency leak in Sandy, Utah?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It depends on the roofer's schedule and the weather. Roofers get busy after big storms, so call as soon as you notice the leak."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What should I do immediately when my roof starts leaking?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "First, contain the water — put buckets under the drip and lay down towels. Move electronics and valuables away from the affected area. Take photos of the damage before cleaning up. Then call a roofer with an active Utah license immediately. Don't wait to see if it stops on its own."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does homeowners insurance cover emergency roof leak repair in Utah?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "If the leak is caused by a sudden, accidental event like a storm, falling tree, or ice dam, most Utah homeowners insurance policies will cover the repair. Leaks caused by gradual wear, lack of maintenance, or an aging roof are typically excluded. Document everything and call your insurer promptly."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can a roofer put a tarp on my roof to stop the leak?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Often, yes. Emergency tarping is a common service for active leaks. A waterproof tarp is secured over the damaged section to stop water intrusion while a permanent repair is scheduled. How soon it can happen depends on the roofer's schedule and the weather."
-      }
-    }
-  ]
-};
+const faqs = [
+  {
+    q: 'How fast can a roofer respond to an emergency leak in Sandy, Utah?',
+    a: "It depends on the roofer's schedule and the weather. Roofers get busy after big storms, so call as soon as you notice the leak.",
+  },
+  {
+    q: 'What should I do immediately when my roof starts leaking?',
+    a: "Contain the water with buckets and towels. Move electronics and valuables out of the wet area. Take photos before you clean up. Then call your insurer and a local roofer as soon as you can. Don't wait to see if the leak stops on its own.",
+  },
+  {
+    q: 'Does homeowners insurance cover emergency roof leak repair in Utah?',
+    a: `It depends on the cause. Most standard policies cover damage from wind, wind-driven rain, and falling trees (${link(CLAIMS, 'Utah Insurance Department')}). If your roof is old or worn, ask your insurer how your policy handles that. Take photos and call them as soon as you can.`,
+  },
+  {
+    q: 'Can a roofer put a tarp on my roof to stop the leak?',
+    a: "Often, yes, depending on the roofer's schedule and the weather. A waterproof tarp is secured over the damaged section to stop water while a permanent repair is arranged.",
+  },
+];
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -75,19 +60,18 @@ const breadcrumbSchema = {
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sandyroofingpros.com" },
     { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://sandyroofingpros.com/blog/" },
-    { "@type": "ListItem", "position": 3, "name": "Emergency Roof Leak Repair — Sandy, UT", "item": "https://sandyroofingpros.com/blog/emergency-roof-leak-repair-sandy-utah/" }
+    { "@type": "ListItem", "position": 3, "name": "What to Do About a Roof Leak", "item": "https://sandyroofingpros.com/blog/emergency-roof-leak-repair-sandy-utah/" }
   ]
 };
 ---
 
 <BaseLayout
-  title="Emergency Roof Leak Repair in Sandy, UT | Sandy Roofing Pros"
+  title="What to Do About a Roof Leak | Sandy Roofing Pros"
   description="Roof leaking in Sandy, UT right now? What to do first, what affects the cost, how insurance handles leaks, and how to reach a local roofer."
   canonicalUrl="/blog/emergency-roof-leak-repair-sandy-utah/"
 >
 
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
   <style>
@@ -189,14 +173,6 @@ const breadcrumbSchema = {
       justify-content: center;
       flex-shrink: 0;
     }
-    .faq-item {
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 1rem;
-    }
-    .faq-item h3 { margin-top: 0; font-size: 1.05rem; }
-    .faq-item p { margin-bottom: 0; }
     .blog-cta {
       background: linear-gradient(135deg, #0f2a4a 0%, #1a3f6f 100%);
       color: white;
@@ -213,8 +189,8 @@ const breadcrumbSchema = {
   <div class="blog-hero">
     <div class="container">
       <span class="blog-badge">⚡ Emergency Guide · Sandy &amp; Salt Lake County</span>
-      <h1>Emergency Roof Leak Repair in Sandy, Utah — What to Do Right Now</h1>
-      <p class="blog-meta">By Sandy Roofing Pros &nbsp;·&nbsp; Updated May 2026 &nbsp;·&nbsp; 6 min read</p>
+      <h1>What to Do When Your Roof Leaks in Sandy, Utah</h1>
+      <p class="blog-meta">By Sandy Roofing Pros &nbsp;·&nbsp; Updated January 2027</p>
     </div>
   </div>
 
@@ -229,8 +205,7 @@ const breadcrumbSchema = {
     <p>
       If your roof is leaking right now, you have a narrow window to contain the damage before
       water spreads into your ceiling structure, insulation, walls, or electrical. This guide
-      covers exactly what to do in the first 30 minutes, when to call a contractor vs. when to
-      call your insurer first, and what emergency roof repair looks like in Sandy and
+      covers exactly what to do in the first 30 minutes, who to call, and what emergency roof repair looks like in Sandy and
       Salt Lake County.
     </p>
 
@@ -258,12 +233,12 @@ const breadcrumbSchema = {
       </li>
       <li>
         <div>
-          <strong>Call a roofer with an active Utah license.</strong> Not a handyman — a roofer who handles emergency calls. Ask whether they can tarp the roof right away to stop the water, and they'll document the damage in a way that supports your insurance claim.
+          <strong>Call your insurer as soon as you can.</strong> Ask what they need from you, and save your receipts for any temporary fix (<a href={CLAIMS} rel="noopener">Utah Insurance Department</a>). Here's <a href="/insurance-claims/">how roof claims work in Utah</a>.
         </div>
       </li>
       <li>
         <div>
-          <strong>Call your insurer.</strong> After you've got a contractor in the loop, report the claim. Most Utah policies require "prompt notice" of damage — which in practice means within a few days of the event.
+          <strong>Call a local roofer.</strong> Ask if they can put a tarp on the roof to stop the water, and if they can take photos of the damage for your claim.
         </div>
       </li>
     </ol>
@@ -326,8 +301,8 @@ const breadcrumbSchema = {
     </p>
 
     <p>
-      The contractor will also document the damage — photos, measurements, written notes — which
-      is essential if you're filing an insurance claim. A contractor who does insurance work
+      The roofer will also document the damage — photos, measurements, written notes — which
+      is essential if you're filing an insurance claim. A roofer who does insurance work
       regularly knows exactly what an adjuster needs to see.
     </p>
 
@@ -363,29 +338,11 @@ const breadcrumbSchema = {
       Send a request and we'll work on connecting you with a local roofer.
     </p>
 
-    <!-- FAQ -->
-    <h2>Frequently Asked Questions</h2>
+  </div>
 
-    <div class="faq-item">
-      <h3>How fast can a roofer respond to an emergency leak in Sandy, Utah?</h3>
-      <p>It depends on the roofer's schedule and the weather. Roofers get busy after big storms, so call as soon as you notice the leak.</p>
-    </div>
+  <ServiceFaq heading="Roof Leak Questions From Sandy Homeowners" faqs={faqs} />
 
-    <div class="faq-item">
-      <h3>What should I do immediately when my roof starts leaking?</h3>
-      <p>Contain the water with buckets and towels. Move electronics and valuables out of the wet area. Take photos before cleaning up. Then call a roofer with an active Utah license immediately — don't wait to see if the leak stops on its own.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Does homeowners insurance cover emergency roof leak repair in Utah?</h3>
-      <p>If the leak is caused by a storm, falling tree, or other sudden event, most Utah homeowners insurance policies will cover it. Gradual wear or maintenance neglect is typically excluded. Document everything and call your insurer promptly after engaging a contractor.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Can a roofer put a tarp on my roof to stop the leak?</h3>
-      <p>Often, yes, depending on the roofer's schedule and the weather. A waterproof tarp is secured over the damaged section to stop water while a permanent repair is arranged.</p>
-    </div>
-
+  <div class="blog-content">
     <!-- CTA -->
     <div class="blog-cta">
       <h2>Roof Leaking Right Now? Send a Request for a Local Roofer.</h2>
